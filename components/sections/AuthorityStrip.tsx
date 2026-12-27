@@ -13,10 +13,6 @@ const trustSignals = [
   {
     label: 'PREMIER PARTNER',
     name: 'UR SAILING',
-    logoSrc: '/partners/Cyclops-Marine-RGB.png',
-    logoWidth: 140,
-    logoHeight: 49,
-    logoClassName: 'h-10 w-auto object-contain',
     logoWrapperClassName: 'h-10',
   },
   {

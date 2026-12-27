@@ -5,12 +5,13 @@ All notable changes to navo-marine are documented here.
 ## [Unreleased]
 
 ### Added
-- **Event evidence on the landing page**: a band under the hero, styled like the partner strip, lists events where an organizer named NAVO for Atlas 2 rentals, with class logos. Each item links to its sources.
+- **Event evidence on the landing page**: a band under the hero, styled like the partner strip, lists three partner events with class logos. Each item links to its sources.
 - **About page** at `/about`, linked from the navbar: event cards with NAVO's exact role, sourced numbers and links to the organizer documents.
-- **Evidence rules in code** (`lib/evidence/events.ts`): unconfirmed events and unsourced numbers cannot reach production, and an upcoming event drops off after its last day.
+- **Evidence rules in code** (`lib/evidence/events.ts`): unconfirmed events and unsourced numbers cannot reach the site, roles stated only by NAVO are labelled, and an upcoming event drops off after its last day.
 - `scripts/verify-evidence.mjs` recounts published numbers from the raw result files.
 
 ### Fixed
+- The Premier Partner slot showed the Cyclops Marine logo. It now names UR SAILING.
 - Products page photo description named the NAVO team. The photo shows the 2024 J/70 World Championship fleet.
 
 ## [1.0.2.0] - 2026-07-22

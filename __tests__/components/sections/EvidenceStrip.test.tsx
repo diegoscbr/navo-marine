@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { EvidenceStrip } from '@/components/sections/EvidenceStrip'
-import { draftEvents, publishedEvents } from '@/lib/evidence/events'
+import { publishedEvents } from '@/lib/evidence/events'
 
 const events = publishedEvents(new Date('2027-01-10T12:00:00Z'))
 
@@ -15,27 +15,18 @@ describe('EvidenceStrip', () => {
     }
   })
 
-  it('shows class logos with alt text, and the class name when there is no logo', () => {
+  it('shows the three regattas with class logos and the partner label', () => {
     render(<EvidenceStrip events={events} />)
-    expect(screen.getByRole('img', { name: 'Snipe class' })).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: 'Club 420 class' })).toBeInTheDocument()
-    expect(screen.getByText('E Scow')).toBeInTheDocument()
+    expect(screen.getAllByRole('listitem')).toHaveLength(3)
+    expect(screen.getAllByText('Event partner')).toHaveLength(3)
+    for (const name of ['Snipe class', 'Club 420 class', 'Optimist class']) {
+      expect(screen.getByRole('img', { name })).toBeInTheDocument()
+    }
   })
 
-  it('marks upcoming events as upcoming', () => {
-    render(<EvidenceStrip events={events} />)
-    expect(screen.getByRole('link', { name: /club 420 midwinters/i })).toHaveTextContent(
-      'Upcoming rental supplier',
-    )
-  })
-
-  it('labels drafts, and leaves them out unless passed', () => {
-    const { rerender } = render(<EvidenceStrip events={events} />)
-    expect(screen.queryByText(/star world championship/i)).not.toBeInTheDocument()
-    rerender(<EvidenceStrip events={events} drafts={draftEvents()} />)
-    expect(screen.getByRole('link', { name: /star world championship/i })).toHaveTextContent(
-      'Draft: needs a source',
-    )
+  it('shows the class name when an event has no logo', () => {
+    render(<EvidenceStrip events={[{ ...events[0], classLogo: undefined }]} />)
+    expect(screen.getByText('Snipe')).toBeInTheDocument()
   })
 
   it('renders nothing when there are no events', () => {

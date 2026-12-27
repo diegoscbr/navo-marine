@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   EVIDENCE_EVENTS,
-  draftEvents,
+  STATUS_LABELS,
   isPublishable,
   publishedEvents,
   showDrafts,
@@ -23,7 +23,8 @@ describe('event evidence', () => {
       const sourceIds = event.sources.map((source) => source.id)
       expect(event.status).not.toBe('unconfirmed')
       expect(event.role).not.toBeNull()
-      expect(sourceIds).toContain(event.roleSourceId)
+      expect(sourceIds.length).toBeGreaterThan(0)
+      if (event.status !== 'stated') expect(sourceIds).toContain(event.roleSourceId)
       for (const fact of event.facts) expect(sourceIds).toContain(fact.sourceId)
     }
   })
@@ -50,6 +51,7 @@ describe('event evidence', () => {
     ['is unconfirmed', { status: 'unconfirmed' as const }],
     ['has no role', { role: null }],
     ['has no role source', { roleSourceId: null }],
+    ['has a stated role but no source at all', { status: 'stated' as const, sources: [], facts: [] }],
     ['points its role at a missing source', { roleSourceId: 'missing' }],
     [
       'has a number with a missing source',
@@ -65,9 +67,11 @@ describe('event evidence', () => {
     expect(isPublishable(midwinters, new Date('2027-02-16T12:00:00Z'))).toBe(false)
   })
 
-  it('never lists a draft event as published', () => {
-    const published = publishedEvents(BEFORE_MIDWINTERS).map((event) => event.id)
-    for (const draft of draftEvents()) expect(published).not.toContain(draft.id)
+  it('labels a role that rests on NAVO’s word alone', () => {
+    const howler = EVIDENCE_EVENTS.find((event) => event.id === 'halloween-howler-2026')
+    expect(howler?.status).toBe('stated')
+    expect(isPublishable(howler as EvidenceEvent)).toBe(true)
+    expect(STATUS_LABELS.stated).toMatch(/stated by NAVO/)
   })
 })
 

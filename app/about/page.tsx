@@ -3,22 +3,21 @@ import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { Button } from '@/components/ui/Button'
 import { EventRecord } from '@/components/sections/EventRecord'
-import { draftEvents, publishedEvents, showDrafts } from '@/lib/evidence/events'
+import { publishedEvents, showDrafts } from '@/lib/evidence/events'
 
 export const metadata: Metadata = {
   title: 'About | NAVO Marine Technologies',
   description:
-    'Events where NAVO Marine supplied Vakaros Atlas 2 rental units, with links to the organizer documents.',
+    'Events NAVO Marine has partnered on with Vakaros Atlas 2 and RaceSense, with links to event documents.',
 }
 
 // Rebuild daily so an upcoming event drops off once its last day has passed.
 export const revalidate = 86400
 
 const roles = [
-  { term: 'Ran the races', meaning: 'NAVO led the race committee on the water.' },
   {
-    term: 'Operated RaceSense',
-    meaning: 'NAVO ran the RaceSense system for the event’s race committee.',
+    term: 'Event partner',
+    meaning: 'NAVO worked on the event with its organizer or class. The organizer ran the racing.',
   },
   {
     term: 'Supplied rental units',
@@ -27,8 +26,6 @@ const roles = [
 ]
 
 export default function AboutPage() {
-  const drafts = showDrafts() ? draftEvents() : []
-
   return (
     <>
       <Navbar />
@@ -40,13 +37,12 @@ export default function AboutPage() {
             </h1>
             <p className="mt-6 max-w-3xl text-lg text-white/85">
               NAVO Marine rents Vakaros Atlas 2 units to sailors and offers RaceSense management to
-              clubs and classes. Below are events where we supplied the rentals, and what each
-              organizer published about it.
+              clubs and classes. Below are events we have partnered on, with links to check the details.
             </p>
           </div>
         </section>
 
-        <EventRecord events={publishedEvents()} drafts={drafts} />
+        <EventRecord events={publishedEvents()} />
 
         <section aria-labelledby="roles" className="pb-16">
           <div className="mx-auto max-w-5xl px-6">
@@ -67,7 +63,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {drafts.length > 0 && (
+        {showDrafts() && (
           <section aria-labelledby="team" className="pb-16">
             <div className="mx-auto max-w-5xl px-6">
               <div className="rounded-xl border border-dashed border-white/40 p-6">

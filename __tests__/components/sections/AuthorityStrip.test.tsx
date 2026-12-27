@@ -11,7 +11,8 @@ describe('AuthorityStrip', () => {
   it('renders UR SAILING partnership credential', () => {
     render(<AuthorityStrip />)
     expect(screen.getByText('PREMIER PARTNER')).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: /ur sailing/i })).toBeInTheDocument()
+    expect(screen.getByText('UR SAILING')).toBeInTheDocument()
+    expect(screen.queryByRole('img', { name: /cyclops/i })).not.toBeInTheDocument()
   })
 
   it('renders SailViewer powered-by credential', () => {

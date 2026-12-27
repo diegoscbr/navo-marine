@@ -38,20 +38,21 @@ describe('About page', () => {
     expect(card).not.toHaveTextContent(/\d+ (boats|entries)/)
   })
 
-  it('hides unconfirmed events and placeholders in production', () => {
-    process.env.VERCEL_ENV = 'production'
+  it('says when the Halloween Howler role is stated by NAVO', () => {
     render(<AboutPage />)
-    expect(screen.queryByText(/star world championship/i)).not.toBeInTheDocument()
-    expect(screen.queryByText(/draft/i)).not.toBeInTheDocument()
+    const card = screen.getByRole('listitem', { name: 'Halloween Howler 2026' })
+    expect(card).toHaveTextContent('NAVO’s role: event partner.')
+    expect(card).toHaveTextContent('216 entries')
+    expect(card).toHaveTextContent('Role stated by NAVO.')
   })
 
-  it('shows labelled drafts on preview deployments', () => {
-    process.env.VERCEL_ENV = 'preview'
+  it.each([
+    ['production', 0],
+    ['preview', 1],
+  ])('in %s shows %i draft blocks', (environment, count) => {
+    process.env.VERCEL_ENV = environment
     render(<AboutPage />)
-    const card = screen.getByRole('listitem', { name: 'Star World Championship 2026' })
-    expect(card).toHaveTextContent('NAVO’s role: needs a source.')
-    expect(card).toHaveTextContent(/preview deployments only/)
-    expect(screen.getByRole('heading', { name: /draft: the people/i })).toBeInTheDocument()
+    expect(screen.queryAllByRole('heading', { name: /draft/i })).toHaveLength(count)
   })
 
   it('gives organizers one call to action', () => {

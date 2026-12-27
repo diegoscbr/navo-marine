@@ -2,8 +2,10 @@
  * Event evidence: the only place event claims on the site come from.
  *
  *  Rules, enforced by publishedEvents() and by the tests:
- *   - 'unconfirmed' events never reach production
- *   - every published event names its role and links a role source
+ *   - 'unconfirmed' events never reach the site
+ *   - every published event names its role and links at least one source
+ *   - a 'documented' or 'confirmed' role links the source that names NAVO;
+ *     a 'stated' role is NAVO's own word, and the card says so
  *   - every published number names the source it was counted from
  *   - an 'upcoming' event disappears after its last day, until someone
  *     records what actually happened
@@ -12,9 +14,9 @@
  *  Keep this file free of imports so scripts/verify-evidence.mjs can load it.
  */
 
-export type EvidenceStatus = 'confirmed' | 'documented' | 'unconfirmed'
+export type EvidenceStatus = 'confirmed' | 'documented' | 'stated' | 'unconfirmed'
 
-export type EventRole = 'ran-races' | 'operated-racesense' | 'supplied-units' | 'attended'
+export type EventRole = 'ran-races' | 'operated-racesense' | 'supplied-units' | 'event-partner'
 
 export type EvidenceSource = {
   id: string
@@ -39,8 +41,9 @@ export type EvidenceEvent = {
   venue: string
   timing: 'completed' | 'upcoming'
   status: EvidenceStatus
-  /** Null until a source outside NAVO names the role */
+  /** Null until the role is known */
   role: EventRole | null
+  /** Source that names NAVO. Null only while unconfirmed or stated by NAVO */
   roleSourceId: string | null
   summary: string
   facts: EvidenceFact[]
@@ -51,12 +54,13 @@ export const ROLE_LABELS: Record<EventRole, string> = {
   'ran-races': 'Ran the races',
   'operated-racesense': 'Operated RaceSense',
   'supplied-units': 'Supplied rental units',
-  attended: 'Attended',
+  'event-partner': 'Event partner',
 }
 
 export const STATUS_LABELS: Record<EvidenceStatus, string> = {
   confirmed: 'Confirmed by organizer',
   documented: 'Supported by documents',
+  stated: 'Role stated by NAVO. The links cover the event itself',
   unconfirmed: 'Unconfirmed',
 }
 
@@ -93,36 +97,6 @@ export const EVIDENCE_EVENTS: EvidenceEvent[] = [
     ],
   },
   {
-    id: 'wawasee-e-scow-open-2026',
-    name: 'Wawasee E Scow Open 2026',
-    className: 'E Scow',
-    dates: 'June 13–14, 2026',
-    endDate: '2026-06-14',
-    venue: 'Lake Wawasee, Syracuse, Indiana',
-    timing: 'completed',
-    status: 'documented',
-    role: 'supplied-units',
-    roleSourceId: 'nor',
-    summary:
-      'The race committee used Vakaros RaceSense. The notice of race named NAVO as the rental source and the contact for rental questions.',
-    facts: [
-      { value: 38, unit: 'boats', sourceId: 'results' },
-      { value: 4, unit: 'races', sourceId: 'results' },
-    ],
-    sources: [
-      {
-        id: 'nor',
-        label: 'Notice of race, section 1.2.5',
-        url: 'https://drive.google.com/file/d/1L6esqKYzanFRvx_Cn_wW213FeCKsoQsq/view',
-      },
-      {
-        id: 'results',
-        label: 'Final results',
-        url: 'https://drive.google.com/file/d/1sKqmLx_UKvsB7NVTZ_uOK1af-r73itSx/view',
-      },
-    ],
-  },
-  {
     id: 'c420-midwinters-2027',
     name: 'Club 420 Midwinters 2027',
     className: 'Club 420',
@@ -151,22 +125,27 @@ export const EVIDENCE_EVENTS: EvidenceEvent[] = [
     ],
   },
   {
-    // To publish: add a source that names NAVO, set role and roleSourceId,
-    // then change status. See docs/evidence/event-evidence.md, row 4.
-    id: 'star-worlds-2026',
-    name: 'Star World Championship 2026',
-    className: 'Star',
-    classLogo: { src: '/class-logos/star.png', width: 200, height: 177 },
-    dates: 'November 9–14, 2026',
-    endDate: '2026-11-14',
-    venue: 'Coral Reef Yacht Club, Coconut Grove, Florida',
+    id: 'halloween-howler-2026',
+    name: 'Halloween Howler 2026',
+    className: 'Optimist',
+    classLogo: { src: '/class-logos/optimist.png', width: 90, height: 112 },
+    dates: 'October 24–25, 2026',
+    endDate: '2026-10-25',
+    venue: 'Coconut Grove Sailing Club, Miami, Florida',
     timing: 'completed',
-    status: 'unconfirmed',
-    role: null,
+    status: 'stated',
+    role: 'event-partner',
     roleSourceId: null,
-    summary: 'No public document found so far names NAVO’s role at this event.',
-    facts: [],
-    sources: [],
+    summary:
+      'Every boat sailed with an Atlas 2, and the racing ran on RaceSense. Vakaros called it the first Optimist regatta in the world to do so.',
+    facts: [{ value: 216, unit: 'entries', sourceId: 'vakaros' }],
+    sources: [
+      {
+        id: 'vakaros',
+        label: 'Vakaros event report',
+        url: 'https://www.vakaros.com/blogs/news/youth-sailing-is-changing-miami-just-proved-it',
+      },
+    ],
   },
 ]
 
@@ -177,7 +156,8 @@ function hasSource(event: EvidenceEvent, id: string | null): boolean {
 /** An event earns a place on the live site only if every claim has a source. */
 export function isPublishable(event: EvidenceEvent, now: Date = new Date()): boolean {
   if (event.status === 'unconfirmed' || event.role === null) return false
-  if (!hasSource(event, event.roleSourceId)) return false
+  if (event.sources.length === 0) return false
+  if (event.status !== 'stated' && !hasSource(event, event.roleSourceId)) return false
   if (!event.facts.every((fact) => hasSource(event, fact.sourceId))) return false
 
   const today = now.toISOString().slice(0, 10)
@@ -191,12 +171,7 @@ export function publishedEvents(
   return events.filter((event) => isPublishable(event, now))
 }
 
-/** Unconfirmed events, for labelled placeholders on preview deployments only. */
-export function draftEvents(events: EvidenceEvent[] = EVIDENCE_EVENTS): EvidenceEvent[] {
-  return events.filter((event) => event.status === 'unconfirmed')
-}
-
-/** True on Vercel preview deployments and nowhere else. */
+/** True on Vercel preview deployments and nowhere else. Gates unfinished copy. */
 export function showDrafts(): boolean {
   return process.env.VERCEL_ENV === 'preview'
 }

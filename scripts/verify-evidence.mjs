@@ -4,7 +4,7 @@
  *
  *   node scripts/verify-evidence.mjs <folder>
  *
- * The folder holds the PDFs named below (download links are in
+ * The folder holds the files named below (download links are in
  * docs/evidence/event-evidence.md). Needs Node 22.18+ and pdftotext (poppler).
  */
 import { execFileSync } from 'node:child_process'
@@ -20,11 +20,14 @@ const RESULT_FILES = [
     sha256: 'c36f8227e637d83f63493f6f7a5f24f2dc36deba8d83a39e6ce9e467527e8a60',
     totalColumn: 'Points',
   },
+]
+
+// Numbers quoted from an article: the saved page must contain this exact text.
+const QUOTED_FACTS = [
   {
-    eventId: 'wawasee-e-scow-open-2026',
-    file: 'wawasee-2026-results.pdf',
-    sha256: '93807e8c5f25e01285ec62ce644ef3db3efda322b7f8fdaec574aa43c634d2ff',
-    totalColumn: 'Tot',
+    eventId: 'halloween-howler-2026',
+    file: 'halloween-howler-2026-article.html',
+    quote: '216 entries',
   },
 ]
 
@@ -65,7 +68,15 @@ function main(folder) {
     }
   }
 
-  const checked = new Set(RESULT_FILES.map((entry) => entry.eventId))
+  for (const { eventId, file, quote } of QUOTED_FACTS) {
+    const event = EVIDENCE_EVENTS.find((candidate) => candidate.id === eventId)
+    const inArticle = readFileSync(join(folder, file), 'utf8').includes(quote)
+    const onSite = event.facts.every((fact) => `${fact.value} ${fact.unit}` === quote)
+    if (!inArticle || !onSite) failed = true
+    console.log(`\n${event.name}\n  ${inArticle && onSite ? 'ok   ' : 'WRONG'} article and site both say ${quote}`)
+  }
+
+  const checked = new Set([...RESULT_FILES, ...QUOTED_FACTS].map((entry) => entry.eventId))
   for (const event of EVIDENCE_EVENTS) {
     if (event.facts.length > 0 && !checked.has(event.id)) {
       failed = true

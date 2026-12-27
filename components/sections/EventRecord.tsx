@@ -3,20 +3,16 @@ import { ROLE_LABELS, STATUS_LABELS, type EvidenceEvent } from '@/lib/evidence/e
 
 type EventRecordProps = {
   events: EvidenceEvent[]
-  drafts?: EvidenceEvent[]
 }
 
 function EventCard({ event }: { event: EvidenceEvent }) {
   const headingId = `${event.id}-name`
-  const isDraft = event.role === null
 
   return (
     <li
       id={event.id}
       aria-labelledby={headingId}
-      className={`scroll-mt-24 rounded-xl border bg-navy-800 p-6 ${
-        isDraft ? 'border-dashed border-white/40' : 'border-white/[0.08]'
-      }`}
+      className="scroll-mt-24 rounded-xl border border-white/[0.08] bg-navy-800 p-6"
     >
       <div className="flex h-8 items-center">
         <ClassMark event={event} />
@@ -31,11 +27,10 @@ function EventCard({ event }: { event: EvidenceEvent }) {
 
       <p className="mt-4 text-base text-white/85">
         <strong className="font-semibold text-white">
-          NAVO’s role: {event.role === null
-            ? 'needs a source'
-            : event.timing === 'upcoming'
-              ? 'upcoming rental supplier'
-              : ROLE_LABELS[event.role].toLowerCase()}
+          NAVO’s role:{' '}
+          {event.timing === 'upcoming'
+            ? 'upcoming rental supplier'
+            : event.role && ROLE_LABELS[event.role].toLowerCase()}
           .
         </strong>{' '}
         {event.summary}
@@ -68,17 +63,13 @@ function EventCard({ event }: { event: EvidenceEvent }) {
         </ul>
       )}
 
-      <p className="mt-2 text-sm text-white/85">
-        {isDraft
-          ? 'Draft. This card appears on preview deployments only.'
-          : `${STATUS_LABELS[event.status]}.`}
-      </p>
+      <p className="mt-2 text-sm text-white/85">{STATUS_LABELS[event.status]}.</p>
     </li>
   )
 }
 
 /** Full event cards with role, numbers and links to the source documents. */
-export function EventRecord({ events, drafts = [] }: EventRecordProps) {
+export function EventRecord({ events }: EventRecordProps) {
   return (
     <section aria-labelledby="event-record" className="py-16">
       <div className="mx-auto max-w-5xl px-6">
@@ -89,11 +80,11 @@ export function EventRecord({ events, drafts = [] }: EventRecordProps) {
           Events you can check
         </h2>
         <p className="mt-4 max-w-3xl text-lg text-white/85">
-          We list an event only when a document from the organizer or class names NAVO. Open the
-          links to read it yourself.
+          Each card links to the event’s own notices, results or reports. Where those do not name
+            our role, the card says so.
         </p>
         <ul className="mt-10 flex flex-col gap-6">
-          {[...events, ...drafts].map((event) => (
+          {events.map((event) => (
             <EventCard key={event.id} event={event} />
           ))}
         </ul>

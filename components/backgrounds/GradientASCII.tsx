@@ -851,7 +851,9 @@ const GradientASCII = ({
         time += dt * s.speed * 0.5;
         glyphTime += dt * Math.max(s.speed, 0.15);
       }
-      if (introClock < 1) introClock = Math.min(1, introClock + dt / INTRO_SECONDS);
+      // A frozen background must show the finished picture, not half of the fade-in.
+      if (tooSlow) introClock = 1;
+      else if (introClock < 1) introClock = Math.min(1, introClock + Math.max(dt, gap / 1000) / INTRO_SECONDS);
       grainClock += dt;
       if (!reduce && grainClock > 1 / 24) {
         grainClock = 0;

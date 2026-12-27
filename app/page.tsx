@@ -14,12 +14,14 @@ export default function Page() {
     <>
       <Navbar />
       <main>
-        <Hero>
+        {/* Hero and event band share the first screen */}
+        <div className="flex min-h-svh flex-col">
+          <Hero />
           <EvidenceStrip
             events={publishedEvents()}
             drafts={showDrafts() ? draftEvents() : []}
           />
-        </Hero>
+        </div>
         <AuthorityStrip />
         <VakarosSection />
       </main>

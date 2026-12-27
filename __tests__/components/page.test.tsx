@@ -13,11 +13,14 @@ describe('Home page', () => {
     expect(screen.getByRole('heading', { name: /technology that moves/i })).toBeInTheDocument()
   })
 
-  it('shows event evidence inside the first section, before other sections', () => {
+  it('shows the event band between the hero and the partner strip', () => {
     render(<Page />)
-    const evidence = screen.getByRole('link', { name: /snipe world championship 2026/i })
     const headline = screen.getByRole('heading', { name: /technology that moves/i })
-    expect(evidence.closest('section')).toBe(headline.closest('section'))
+    const evidence = screen.getByRole('link', { name: /snipe world championship 2026/i })
+    const partners = screen.getByText('OFFICIAL BRAND PARTNER')
+    const after = Node.DOCUMENT_POSITION_FOLLOWING
+    expect(headline.compareDocumentPosition(evidence) & after).toBeTruthy()
+    expect(evidence.compareDocumentPosition(partners) & after).toBeTruthy()
   })
 
   it('renders VakarosSection heading', () => {

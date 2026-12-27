@@ -5,7 +5,7 @@ All notable changes to navo-marine are documented here.
 ## [Unreleased]
 
 ### Added
-- **Event evidence on the landing page**: the hero now lists events where an organizer named NAVO for Atlas 2 rentals, with class logos. Each item links to its sources.
+- **Event evidence on the landing page**: a band under the hero, styled like the partner strip, lists events where an organizer named NAVO for Atlas 2 rentals, with class logos. Each item links to its sources.
 - **About page** at `/about`, linked from the navbar: event cards with NAVO's exact role, sourced numbers and links to the organizer documents.
 - **Evidence rules in code** (`lib/evidence/events.ts`): unconfirmed events and unsourced numbers cannot reach production, and an upcoming event drops off after its last day.
 - `scripts/verify-evidence.mjs` recounts published numbers from the raw result files.

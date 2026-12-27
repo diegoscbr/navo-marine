@@ -122,9 +122,9 @@ export function DateRangePicker({ product, onNext, onBack }: Props) {
             nav: 'text-white/60',
             day: 'text-white/70 hover:text-white rounded-lg',
             day_button: 'w-9 h-9 rounded-lg hover:bg-white/10',
-            selected: 'bg-marine-500 text-white rounded-lg',
-            range_start: 'bg-marine-500 text-white rounded-l-lg',
-            range_end: 'bg-marine-500 text-white rounded-r-lg',
+            selected: 'bg-marine-600 text-white rounded-lg',
+            range_start: 'bg-marine-600 text-white rounded-l-lg',
+            range_end: 'bg-marine-600 text-white rounded-r-lg',
             range_middle: 'bg-marine-500/20 text-white',
             today: 'border border-white/20',
             disabled: 'text-white/20 cursor-not-allowed',
@@ -138,14 +138,14 @@ export function DateRangePicker({ product, onNext, onBack }: Props) {
             {startDate && endDate ? formatDateRange(startDate, endDate) : ''}
           </p>
           <p className="text-2xl font-bold text-white mt-1">${(totalCents / 100).toFixed(2)}</p>
-          <p className="text-xs text-white/40 mt-1">
+          <p className="text-xs text-white/70 mt-1">
             {dayCount} day{dayCount !== 1 ? 's' : ''} × ${(product.price_per_day_cents / 100).toFixed(0)}/day
           </p>
         </div>
       )}
 
       {availability === 'checking' && (
-        <p className="text-sm text-white/50">Checking availability...</p>
+        <p className="text-sm text-white/70">Checking availability...</p>
       )}
       {availability === 'available' && (
         <p className="text-sm text-green-400">✓ Available for selected dates</p>

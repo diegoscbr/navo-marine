@@ -25,9 +25,9 @@ describe('Button', () => {
   })
 
   it('renders as a link when href is provided', () => {
-    render(<Button variant="primary" href="/capabilities">Go</Button>)
+    render(<Button variant="primary" href="/regattas">Go</Button>)
     const link = screen.getByRole('link', { name: 'Go' })
-    expect(link).toHaveAttribute('href', '/capabilities')
+    expect(link).toHaveAttribute('href', '/regattas')
     expect(link).toHaveClass('glass-btn', 'glass-btn-primary')
   })
 

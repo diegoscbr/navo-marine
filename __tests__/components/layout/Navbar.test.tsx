@@ -14,16 +14,16 @@ describe('Navbar', () => {
     expect(screen.getByRole('link', { name: /NAVO Marine Technologies home/i })).toBeInTheDocument()
   })
 
-  it('renders Capabilities nav link pointing to /capabilities', () => {
+  it('links race organizers to /regattas', () => {
     render(<Navbar />)
-    const link = screen.getByRole('link', { name: /capabilities/i })
-    expect(link).toHaveAttribute('href', '/capabilities')
+    const link = screen.getByRole('link', { name: 'Run a regatta' })
+    expect(link).toHaveAttribute('href', '/regattas')
   })
 
-  it('renders Products nav link pointing to /products', () => {
+  it('links buyers to the Atlas 2 page', () => {
     render(<Navbar />)
-    const link = screen.getByRole('link', { name: /products/i })
-    expect(link).toHaveAttribute('href', '/products')
+    const link = screen.getByRole('link', { name: 'Buy Atlas 2' })
+    expect(link).toHaveAttribute('href', '/products/atlas-2')
   })
 
   it('renders Contact nav link pointing to /contact', () => {
@@ -32,16 +32,15 @@ describe('Navbar', () => {
     expect(link).toHaveAttribute('href', '/contact')
   })
 
-  it('renders a Packages link', () => {
+  it('sends organizers to one page instead of Packages', () => {
     render(<Navbar />)
-    const packagesLink = screen.getByRole('link', { name: /packages/i })
-    expect(packagesLink).toBeInTheDocument()
-    expect(packagesLink).toHaveAttribute('href', '/packages')
+    const packagesLink = screen.queryByRole('link', { name: /packages/i })
+    expect(packagesLink).not.toBeInTheDocument()
   })
 
-  it('renders Reserve nav link pointing to /reserve', () => {
+  it('links renters straight to /reserve', () => {
     render(<Navbar />)
-    const link = screen.getByRole('link', { name: /^reserve$/i })
+    const link = screen.getByRole('link', { name: 'Rent Atlas 2' })
     expect(link).toHaveAttribute('href', '/reserve')
   })
 
@@ -155,7 +154,7 @@ describe('Navbar — mobile menu', () => {
     fireEvent.click(screen.getByRole('button', { name: /open menu/i }))
 
     // Mobile menu should now show all nav links (they also exist in desktop ul)
-    const productLinks = screen.getAllByRole('link', { name: /products/i })
+    const productLinks = screen.getAllByRole('link', { name: 'Buy Atlas 2' })
     expect(productLinks.length).toBeGreaterThanOrEqual(2) // desktop + mobile
   })
 
@@ -173,7 +172,7 @@ describe('Navbar — mobile menu', () => {
     fireEvent.click(screen.getByRole('button', { name: /open menu/i }))
 
     // Click one of the mobile links
-    const mobileLinks = screen.getAllByRole('link', { name: /products/i })
+    const mobileLinks = screen.getAllByRole('link', { name: 'Buy Atlas 2' })
     fireEvent.click(mobileLinks[mobileLinks.length - 1]) // click the mobile one (last)
 
     // Menu should close — hamburger should say "Open menu" again

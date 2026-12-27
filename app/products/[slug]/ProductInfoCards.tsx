@@ -53,7 +53,7 @@ export function ProductInfoCards({ product, warranty }: ProductInfoCardsProps) {
             transition={{ duration: 0.4, delay: i * 0.08 }}
             className="rounded-xl border border-white/10 bg-navy-800/60 p-5"
           >
-            <p className="text-xs uppercase tracking-[0.17em] text-white/40">{card.label}</p>
+            <p className="text-xs uppercase tracking-[0.17em] text-white/70">{card.label}</p>
             <p className="mt-3 text-sm leading-relaxed text-white/65">{contents[card.key]}</p>
           </motion.article>
         ))}

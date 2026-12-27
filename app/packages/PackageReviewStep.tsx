@@ -78,15 +78,15 @@ export function PackageReviewStep({ product, startDate, endDate, onBack }: Props
 
       <div className="rounded-xl border border-white/10 bg-white/5 p-6 space-y-4">
         <div>
-          <p className="text-xs text-white/40 uppercase tracking-wider mb-1">Package</p>
+          <p className="text-xs text-white/70 uppercase tracking-wider mb-1">Package</p>
           <p className="text-white font-semibold">{product.name}</p>
         </div>
         <div>
-          <p className="text-xs text-white/40 uppercase tracking-wider mb-1">Dates</p>
+          <p className="text-xs text-white/70 uppercase tracking-wider mb-1">Dates</p>
           <p className="text-white">{formatDateRange(startDate, endDate)}</p>
         </div>
         <div>
-          <p className="text-xs text-white/40 uppercase tracking-wider mb-1">Pricing</p>
+          <p className="text-xs text-white/70 uppercase tracking-wider mb-1">Pricing</p>
           <p className="text-white/70 text-sm">
             {dayCount} day{dayCount !== 1 ? 's' : ''} × ${(product.price_per_day_cents / 100).toFixed(0)}/day
           </p>
@@ -103,15 +103,15 @@ export function PackageReviewStep({ product, startDate, endDate, onBack }: Props
 
       <div className="mt-6">
         <label className="block">
-          <span className="text-xs text-white/40 uppercase tracking-wider mb-2 block">Confirmation email</span>
+          <span className="text-xs text-white/70 uppercase tracking-wider mb-2 block">Confirmation email</span>
           <input
             type="email"
             value={emailValue}
             onChange={(e) => setConfirmationEmail(e.target.value)}
             placeholder="email@example.com"
-            className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/30 text-sm"
+            className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/70 text-sm"
           />
-          <p className="mt-1 text-xs text-white/30">We send your booking confirmation here</p>
+          <p className="mt-1 text-xs text-white/70">We send your booking confirmation here</p>
         </label>
       </div>
 
@@ -120,12 +120,12 @@ export function PackageReviewStep({ product, startDate, endDate, onBack }: Props
       )}
 
       {status === 'unauthenticated' && (
-        <p className="mb-2 text-center text-xs text-white/40">
+        <p className="mb-2 text-center text-xs text-white/70">
           You&apos;ll sign in with Google to complete.
         </p>
       )}
       {status === 'authenticated' && session?.user && (
-        <p className="mb-2 text-center text-xs text-white/40">
+        <p className="mb-2 text-center text-xs text-white/70">
           ✓ Signed in as {session.user.email}
         </p>
       )}

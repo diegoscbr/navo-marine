@@ -1,66 +1,46 @@
-'use client'
-
-import { motion } from 'framer-motion'
+import Image from 'next/image'
+import { HeroAscii } from '@/components/backgrounds/HeroAscii'
 import { Button } from '@/components/ui/Button'
 
 /** Fills the space its flex column parent leaves. See app/page.tsx. */
 export function Hero() {
   return (
-    <section className="relative flex flex-1 items-center justify-center overflow-hidden bg-gradient-to-b from-navy-800 to-navy-900">
+    <section className="relative flex flex-1 items-center overflow-hidden bg-gradient-to-b from-navy-800 to-navy-900">
+      <HeroAscii />
 
-      {/* Background video */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover"
-      >
-        <source src="/video/hero-bg.mp4" type="video/mp4" />
-      </video>
+      <div className="relative z-10 mx-auto grid w-full max-w-5xl gap-12 px-6 pb-12 pt-32 md:grid-cols-[3fr_2fr] md:items-center">
+        <div>
+          <h1 className="font-heading text-[2.5rem] font-semibold leading-tight text-white [text-wrap:balance] md:text-6xl">
+            Race technology for your regatta
+          </h1>
+          <p className="mt-6 text-lg text-white/85">
+            NAVO Marine supplies and supports Vakaros RaceSense for clubs and classes. It shows who
+            started early, so the race committee can recall one boat instead of the whole fleet.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Button variant="primary" href="/regattas">
+              Plan your regatta
+            </Button>
+            <Button variant="ghost" href="/reserve" className="bg-navy-900/80">
+              Rent an Atlas 2
+            </Button>
+          </div>
+        </div>
 
-      {/* Dark overlay — dims video so headline stays legible */}
-      <div className="pointer-events-none absolute inset-0 bg-navy-900/60" />
-
-      {/* Subtle data grid overlay */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(30,110,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(30,110,255,1) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-        }}
-      />
-
-      {/* Radial glow */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(30,110,255,0.12)_0%,transparent_70%)]" />
-
-      <div className="relative z-10 mx-auto max-w-5xl px-6 pb-8 pt-28 text-center">
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-heading text-4xl font-semibold leading-tight tracking-tight text-white [text-wrap:balance] sm:text-6xl lg:text-7xl"
-        >
-          Technology that{' '}
-          <br className="hidden sm:block" />
-          <span className="text-marine-300">
-            moves sailing forward.
-          </span>
-        </motion.h1>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-10 flex items-center justify-center"
-        >
-          <Button variant="primary" href="/capabilities">
-            Explore our capabilities
-          </Button>
-        </motion.div>
+        <figure className="hidden md:block">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/[0.08]">
+            <Image
+              src="/photos/j70-worlds-2024.jpg"
+              alt="J/70 fleet racing downwind"
+              fill
+              sizes="(min-width: 1024px) 400px, 40vw"
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="mt-2 text-xs text-white/85">
+            J/70 World Championship 2024. Photo: Hannah Lee Noll.
+          </figcaption>
+        </figure>
       </div>
     </section>
   )

@@ -8,9 +8,9 @@ import { useSession, signOut } from 'next-auth/react'
 import { AccountMenu } from './AccountMenu'
 
 const navLinks = [
-  { label: 'Products', href: '/products' },
-  { label: 'Capabilities', href: '/capabilities' },
-  { label: 'Packages', href: '/packages' },
+  { label: 'Run a regatta', href: '/regattas' },
+  { label: 'Rent Atlas 2', href: '/reserve' },
+  { label: 'Buy Atlas 2', href: '/products/atlas-2' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -41,7 +41,7 @@ export function Navbar() {
             alt=""
             aria-hidden={true}
             width={120}
-            height={32}
+            height={120}
             priority
           />
         </Link>
@@ -51,22 +51,13 @@ export function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="inline-flex items-center py-3 px-1 text-sm text-white/70 transition-colors hover:text-white"
+                className="inline-flex items-center py-3 px-1 text-sm text-white/85 transition-colors hover:text-white"
                 aria-current={pathname === link.href ? 'page' : undefined}
               >
                 {link.label}
               </Link>
             </li>
           ))}
-          <li>
-            <Link
-              href="/reserve"
-              className="inline-flex items-center py-3 px-1 text-sm text-white/70 transition-colors hover:text-white"
-              aria-current={pathname === '/reserve' ? 'page' : undefined}
-            >
-              Reserve
-            </Link>
-          </li>
         </ul>
 
         {/* Desktop auth */}
@@ -74,7 +65,7 @@ export function Navbar() {
           {!session?.user ? (
             <Link
               href="/login"
-              className="text-xs text-white/50 transition-colors hover:text-white/80"
+              className="inline-flex min-h-11 items-center text-sm text-white/85 transition-colors hover:text-white"
             >
               Sign in
             </Link>
@@ -102,7 +93,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
-          className="md:hidden rounded p-2 text-white/70 transition-colors hover:text-white"
+          className="md:hidden inline-flex h-11 w-11 flex-col items-center justify-center rounded text-white/70 transition-colors hover:text-white"
         >
           <span className={`block h-0.5 w-5 bg-current transition-all duration-300 ${mobileOpen ? 'translate-y-1.5 rotate-45' : ''}`} />
           <span className={`block h-0.5 w-5 bg-current transition-all duration-300 ${mobileOpen ? 'opacity-0' : 'mt-1'}`} />
@@ -119,30 +110,20 @@ export function Navbar() {
                 <Link
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block py-3 px-2 text-sm text-white/70 transition-colors hover:text-white"
+                  className="block py-3 px-2 text-base text-white/85 transition-colors hover:text-white"
                   aria-current={pathname === link.href ? 'page' : undefined}
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/reserve"
-                onClick={() => setMobileOpen(false)}
-                className="block py-3 px-2 text-sm text-white/70 transition-colors hover:text-white"
-                aria-current={pathname === '/reserve' ? 'page' : undefined}
-              >
-                Reserve
-              </Link>
-            </li>
           </ul>
           <div className="mt-4 border-t border-white/10 pt-4">
             {!session?.user ? (
               <Link
                 href="/login"
                 onClick={() => setMobileOpen(false)}
-                className="block py-3 px-2 text-sm text-white/70 transition-colors hover:text-white"
+                className="block py-3 px-2 text-base text-white/85 transition-colors hover:text-white"
               >
                 Sign in
               </Link>
@@ -152,7 +133,7 @@ export function Navbar() {
                   <Link
                     href="/admin"
                     onClick={() => setMobileOpen(false)}
-                    className="block py-3 px-2 text-sm text-white/70 transition-colors hover:text-white"
+                    className="block py-3 px-2 text-base text-white/85 transition-colors hover:text-white"
                   >
                     Admin Dashboard
                   </Link>
@@ -164,7 +145,7 @@ export function Navbar() {
                     signOut({ callbackUrl: '/' })
                     setMobileOpen(false)
                   }}
-                  className="block w-full text-left py-3 px-2 text-sm text-white/70 transition-colors hover:text-white"
+                  className="block w-full text-left py-3 px-2 text-base text-white/85 transition-colors hover:text-white"
                 >
                   Sign out
                 </button>

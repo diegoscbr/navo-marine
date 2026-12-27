@@ -63,8 +63,8 @@ export default function AboutPage() {
               Send us the class, dates and expected fleet size.
             </p>
             <div className="mt-8">
-              <Button variant="primary" href="/contact">
-                Contact NAVO
+              <Button variant="primary" href="/regattas#request">
+                Request help
               </Button>
             </div>
           </div>

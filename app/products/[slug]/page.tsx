@@ -76,7 +76,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <p className="mx-auto mt-4 max-w-2xl text-base text-white/60 sm:text-lg">
                 {product.descriptionShort}
               </p>
-              <p className="mt-4 text-sm text-white/40">
+              <p className="mt-4 text-sm text-white/70">
                 Starting at {formatUSD(product.pricing.amountCents)} {product.pricing.taxIncluded && '· Tax included'}
               </p>
             </div>

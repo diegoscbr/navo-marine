@@ -149,7 +149,12 @@ export const EVIDENCE_EVENTS: EvidenceEvent[] = [
     roleSourceId: null,
     summary:
       'The race committee used RaceSense for every fleet except Opti Green Fleet. Vakaros reported it as the first Optimist regatta run on RaceSense.',
-    facts: [{ value: 216, unit: 'entries', sourceId: 'vakaros' }],
+    facts: [
+      { value: 216, unit: 'entries', sourceId: 'vakaros' },
+      { value: 107, unit: 'Optimists on one start line', sourceId: 'vakaros' },
+      { value: 5, unit: 'races', sourceId: 'vakaros' },
+      { value: 0, unit: 'general recalls', sourceId: 'vakaros' },
+    ],
     sources: [
       {
         id: 'vakaros',

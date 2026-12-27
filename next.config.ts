@@ -17,6 +17,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Temporary (307) until the new structure is confirmed. Then set permanent: true.
+  async redirects() {
+    return [
+      { source: '/capabilities', destination: '/regattas', permanent: false },
+      { source: '/products', destination: '/products/atlas-2', permanent: false },
+    ]
+  },
   async headers() {
     return [
       {

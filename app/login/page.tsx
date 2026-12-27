@@ -104,10 +104,10 @@ export default async function LoginPage({
               <GoogleSignInButton />
             </div>
             <Link
-              href="/products"
+              href="/products/atlas-2"
               className="mt-8 text-xs text-white/40 transition-colors hover:text-white/70"
             >
-              Just exploring? Browse our products →
+              Just exploring? See the Atlas 2 →
             </Link>
           </>
         )}

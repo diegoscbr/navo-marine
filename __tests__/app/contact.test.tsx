@@ -4,8 +4,8 @@ import ContactPage from '@/app/contact/page'
 jest.mock('next/navigation', () => ({ usePathname: () => '/contact' }))
 
 describe('/contact page', () => {
-  it('renders ContactSection heading', () => {
+  it('renders the page heading', () => {
     render(<ContactPage />)
-    expect(screen.getByRole('heading', { name: /work with navo/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Contact NAVO' })).toBeInTheDocument()
   })
 })

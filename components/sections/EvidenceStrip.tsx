@@ -22,17 +22,17 @@ export function EvidenceStrip({ events }: EvidenceStripProps) {
         >
           Event partner
         </h2>
-        <ul className="mt-3 flex flex-col items-center justify-center gap-4 md:flex-row md:items-start md:gap-8 lg:gap-16">
+        <ul className="mt-3 grid grid-cols-3 gap-2 md:flex md:items-start md:justify-center md:gap-8 lg:gap-16">
           {events.map((event) => (
             <li key={event.id}>
               <Link
                 href={`/about#${event.id}`}
                 className="group flex flex-col items-center gap-1 rounded-lg text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marine-300"
               >
-                <span className="flex min-h-10 items-center justify-center md:h-16">
+                <span className="flex h-16 items-center justify-center">
                   <LogoMark logo={event.logo} />
                 </span>
-                <span className="text-sm text-white/85 underline-offset-4 group-hover:underline">
+                <span className="min-h-12 text-xs text-white/85 md:min-h-0 underline-offset-4 md:text-sm group-hover:underline">
                   {event.name}
                 </span>
               </Link>

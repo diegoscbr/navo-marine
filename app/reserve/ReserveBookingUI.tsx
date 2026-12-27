@@ -151,8 +151,8 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
           onClick={() => setActiveTab('event')}
           className={`flex-1 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
             activeTab === 'event'
-              ? 'bg-marine-500 text-white'
-              : 'text-white/50 hover:text-white/70'
+              ? 'bg-marine-600 text-white'
+              : 'text-white/70 hover:text-white/70'
           }`}
         >
           Rent for an event
@@ -161,8 +161,8 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
           onClick={() => setActiveTab('custom')}
           className={`flex-1 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
             activeTab === 'custom'
-              ? 'bg-marine-500 text-white'
-              : 'text-white/50 hover:text-white/70'
+              ? 'bg-marine-600 text-white'
+              : 'text-white/70 hover:text-white/70'
           }`}
         >
           Custom dates
@@ -173,7 +173,7 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
       {activeTab === 'custom' && (
         <div className="rounded-xl border border-white/10 bg-white/5 p-8 text-center">
           <p className="text-white/80 font-medium">Need custom dates?</p>
-          <p className="mt-2 text-sm text-white/50">
+          <p className="mt-2 text-sm text-white/70">
             We invoice custom rentals directly. Send us your dates and we&apos;ll set up the rental.
           </p>
           <Link
@@ -182,7 +182,7 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
           >
             Contact NAVO
           </Link>
-          <p className="mt-4 text-xs text-white/30">619-288-9746 · info@navomarine.com</p>
+          <p className="mt-4 text-xs text-white/70">619-288-9746 · info@navomarine.com</p>
         </div>
       )}
 
@@ -213,7 +213,7 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
                   ${(pricePerDay / 100).toFixed(0)}<span className="text-sm font-normal text-white/60">/day</span>
                 </p>
                 {eventProduct && (
-                  <p className="text-xs text-white/40 mt-1">
+                  <p className="text-xs text-white/70 mt-1">
                     Late fee: ${(eventProduct.late_fee_cents / 100).toFixed(2)} if reserved within {eventProduct.reserve_cutoff_days} days of event
                   </p>
                 )}
@@ -253,9 +253,9 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
               value={emailValue}
               onChange={(e) => setConfirmationEmail(e.target.value)}
               placeholder="email@example.com"
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/30"
+              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/70"
             />
-            <p className="mt-1 text-xs text-white/30">We send your booking confirmation here</p>
+            <p className="mt-1 text-xs text-white/70">We send your booking confirmation here</p>
           </label>
 
           <label className="block mt-6">
@@ -265,7 +265,7 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
               value={sailNumber}
               onChange={(e) => setSailNumber(e.target.value)}
               placeholder="Sail number (e.g., USA-12345)"
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/30"
+              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/70"
             />
           </label>
 
@@ -279,12 +279,12 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
 
           <div className="mt-8">
             {status === 'unauthenticated' && (
-              <p className="mb-2 text-center text-xs text-white/40">
+              <p className="mb-2 text-center text-xs text-white/70">
                 You&apos;ll sign in with Google to complete.
               </p>
             )}
             {status === 'authenticated' && session?.user && (
-              <p className="mb-2 text-center text-xs text-white/40">
+              <p className="mb-2 text-center text-xs text-white/70">
                 ✓ Signed in as {session.user.email}
               </p>
             )}

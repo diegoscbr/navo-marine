@@ -14,7 +14,7 @@ test.describe('Storefront — public pages load correctly', () => {
     expect(title.toLowerCase()).toContain('navo')
   })
 
-  test('products page loads and shows Vakaros Atlas 2', async ({ page }) => {
+  test('old products address reaches Vakaros Atlas 2', async ({ page }) => {
     const response = await page.goto('/products')
     expect(response?.ok()).toBe(true)
     await expect(page.getByText('Vakaros Atlas 2')).toBeVisible()
@@ -59,8 +59,8 @@ test.describe('Storefront — public pages load correctly', () => {
     await expect(page.getByText('RaceSense')).toBeVisible()
   })
 
-  test('capabilities page loads', async ({ page }) => {
-    const response = await page.goto('/capabilities')
+  test('regattas page loads', async ({ page }) => {
+    const response = await page.goto('/regattas')
     expect(response?.ok()).toBe(true)
     const title = await page.title()
     expect(title.length).toBeGreaterThan(0)
@@ -81,8 +81,8 @@ test.describe('Storefront — public pages load correctly', () => {
     await expect(nav).toBeVisible()
 
     // Verify at least the core public links exist
-    await expect(nav.getByRole('link', { name: /products/i })).toBeVisible()
-    await expect(nav.getByRole('link', { name: /capabilities/i })).toBeVisible()
+    await expect(nav.getByRole('link', { name: /buy atlas 2/i })).toBeVisible()
+    await expect(nav.getByRole('link', { name: /run a regatta/i })).toBeVisible()
     await expect(nav.getByRole('link', { name: /contact/i })).toBeVisible()
   })
 
@@ -90,13 +90,13 @@ test.describe('Storefront — public pages load correctly', () => {
     await page.goto('/')
     const nav = page.locator('nav').first()
 
-    // Click Products link and verify navigation
-    await nav.getByRole('link', { name: /products/i }).click()
-    await expect(page).toHaveURL(/\/products/)
+    // Click Buy Atlas 2 and verify navigation
+    await nav.getByRole('link', { name: /buy atlas 2/i }).click()
+    await expect(page).toHaveURL(/\/products\/atlas-2/)
 
-    // Click Capabilities link and verify navigation
-    await nav.getByRole('link', { name: /capabilities/i }).click()
-    await expect(page).toHaveURL(/\/capabilities/)
+    // Click Run a regatta and verify navigation
+    await nav.getByRole('link', { name: /run a regatta/i }).click()
+    await expect(page).toHaveURL(/\/regattas/)
 
     // Click Contact link and verify navigation
     await nav.getByRole('link', { name: /contact/i }).click()

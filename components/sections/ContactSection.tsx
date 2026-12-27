@@ -1,50 +1,44 @@
 import { Button } from '@/components/ui/Button'
+import { EMAIL, PHONE, PHONE_HREF } from '@/lib/content/contact'
+
+const link =
+  'inline-flex min-h-11 items-center text-lg text-marine-300 underline underline-offset-4 hover:text-white'
 
 export function ContactSection() {
   return (
     <section id="contact" className="py-24">
-      <div className="mx-auto max-w-5xl px-6">
-        <div className="grid gap-16 md:grid-cols-2 md:items-center">
-          {/* Left: context */}
-          <div>
-            <h2 className="font-heading text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Work with NAVO.
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-white/70">
-              We set up Atlas 2 units, build race data systems and provide race management for sailing teams and race organizers.
-            </p>
+      <div className="mx-auto grid max-w-5xl gap-12 px-6 md:grid-cols-2">
+        <div>
+          <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl">
+            Contact NAVO
+          </h1>
+          <p className="mt-6 text-lg text-white/85">
+            Write or call about a rental, an order or a partnership. We reply within one business
+            day.
+          </p>
+          <ul className="mt-6 space-y-2">
+            <li>
+              <a href={`mailto:${EMAIL}`} className={link}>
+                {EMAIL}
+              </a>
+            </li>
+            <li>
+              <a href={PHONE_HREF} className={link}>
+                {PHONE}
+              </a>
+            </li>
+          </ul>
+        </div>
 
-            <ul className="mt-8 space-y-4">
-              {[
-                { label: 'Who we work with', value: 'Offshore teams, regattas, sailing academies' },
-                { label: 'What to expect', value: 'A reply within one business day' },
-                { label: 'Common inquiries', value: 'Atlas 2 orders, race management, partnerships' },
-                { label: 'Phone', value: '619-288-9746' },
-              ].map(({ label, value }) => (
-                <li key={label} className="flex flex-col gap-1">
-                  <span className="text-xs uppercase tracking-widest text-white/40">{label}</span>
-                  <span className="text-sm text-white/80">{value}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Right: CTA */}
-          <div className="rounded-2xl border border-white/10 bg-navy-800/50 p-10 backdrop-blur-xl">
-            <h3 className="font-heading text-xl font-semibold text-white">
-              Send us a message
-            </h3>
-            <p className="mt-4 text-sm text-white/60">
-              Tell us about your team or event and what you need.
-            </p>
-            <div className="mt-10">
-              <Button variant="primary" href="mailto:info@navomarine.com?subject=Partnership%20Inquiry">
-                Email NAVO
-              </Button>
-            </div>
-            <p className="mt-8 text-xs text-white/30">
-              info@navomarine.com
-            </p>
+        <div className="rounded-xl border border-white/[0.08] bg-navy-800 p-8">
+          <h2 className="font-heading text-2xl font-semibold text-white">Running a regatta?</h2>
+          <p className="mt-4 text-base text-white/85">
+            Our request page lists the details we need.
+          </p>
+          <div className="mt-8">
+            <Button variant="primary" href="/regattas#request">
+              Request help with your regatta
+            </Button>
           </div>
         </div>
       </div>

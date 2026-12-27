@@ -33,7 +33,7 @@ export function HeroAscii() {
   return (
     <>
       {/* Raised on phones, so the light ends above the headline */}
-      <div className="absolute inset-x-0 -top-28 bottom-28 md:inset-0">
+      <div className="absolute inset-x-0 -top-4 bottom-28 md:inset-0">
         <GradientASCII paused={paused} maxFps={30} dpr={phone ? 1 : undefined} />
       </div>
       <button

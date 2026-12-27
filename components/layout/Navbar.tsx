@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -18,13 +18,31 @@ const navLinks = [
 export function Navbar() {
   const pathname = usePathname()
   const { data: session } = useSession()
+  const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // On the landing page the hero light shows behind the header until you scroll.
+  const overHero = pathname === '/' && !scrolled && !mobileOpen
 
   return (
     <header
-      className="fixed top-0 z-50 w-full bg-navy-900"
+      className={`fixed top-0 z-50 w-full ${scrolled || mobileOpen ? 'bg-navy-900' : ''}`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1">
+      {/* Lets the hero light through while the links stay readable */}
+      {overHero && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#0A1E78]/80 via-[#0A1E78]/70 via-45% to-transparent"
+        />
+      )}
+      <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-1">
         <Link href="/" className="flex items-center" aria-label="NAVO Marine Technologies home">
           <Image
             src="/logos/transparent_background_logo.png"
@@ -32,6 +50,7 @@ export function Navbar() {
             aria-hidden={true}
             width={88}
             height={88}
+            className={overHero ? 'brightness-0 invert' : ''}
             priority
           />
         </Link>
@@ -41,7 +60,7 @@ export function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="inline-flex items-center py-3 px-1 text-sm text-white/85 transition-colors hover:text-white"
+                className="inline-flex items-center py-3 px-1 text-sm text-white underline-offset-4 hover:underline"
                 aria-current={pathname === link.href ? 'page' : undefined}
               >
                 {link.label}
@@ -55,7 +74,7 @@ export function Navbar() {
           {!session?.user ? (
             <Link
               href="/login"
-              className="inline-flex min-h-11 items-center text-sm text-white/85 transition-colors hover:text-white"
+              className="inline-flex min-h-11 items-center text-sm text-white underline-offset-4 hover:underline"
             >
               Sign in
             </Link>

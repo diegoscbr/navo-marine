@@ -7,10 +7,10 @@ import { Button } from '@/components/ui/Button'
  */
 export function Hero() {
   return (
-    <section className="relative mt-24 flex flex-1 items-end overflow-hidden bg-navy-900">
+    <section className="relative flex flex-1 items-end overflow-hidden bg-navy-900">
       <HeroAscii />
 
-      <div className="pointer-events-none relative z-10 mx-auto w-full max-w-3xl px-6 pb-12 pt-36 md:pb-14 md:pt-52 text-center">
+      <div className="pointer-events-none relative z-10 mx-auto w-full max-w-3xl px-6 pb-12 pt-60 md:pb-14 md:pt-76 text-center">
         <h1 className="font-heading text-[2.5rem] font-semibold leading-tight text-white [text-wrap:balance] md:text-6xl">
           Race technology for your regatta
         </h1>

@@ -80,9 +80,15 @@ describe('Navbar', () => {
     expect(screen.queryByRole('link', { name: /race management/i })).not.toBeInTheDocument()
   })
 
-  it('stays solid, so the links are readable over the hero light', () => {
+  it('lets the hero through at the top and turns solid after scrolling', () => {
     const { container } = render(<Navbar />)
-    expect(container.querySelector('header')).toHaveClass('bg-navy-900')
+    const header = container.querySelector('header')
+    expect(header).not.toHaveClass('bg-navy-900')
+
+    Object.defineProperty(window, 'scrollY', { value: 24, writable: true, configurable: true })
+    fireEvent.scroll(window)
+    expect(header).toHaveClass('bg-navy-900')
+    Object.defineProperty(window, 'scrollY', { value: 0, writable: true, configurable: true })
   })
 
 })

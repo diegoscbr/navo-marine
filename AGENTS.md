@@ -2,14 +2,14 @@
 
 ## Project Structure & Module Organization
 `navo-marine` is a Next.js App Router project.
-- `app/`: route entry points and page composition (`app/page.tsx`, `app/capabilities/page.tsx`, etc.).
+- `app/`: route entry points and page composition (`app/page.tsx`, `app/regattas/page.tsx`, etc.).
 - `components/`: reusable UI split by domain:
   - `components/sections/` for landing-page sections.
   - `components/layout/` for shared shell elements.
   - `components/ui/` for primitive controls.
 - `__tests__/`: Jest tests mirroring app/component areas.
 - `__mocks__/`: test doubles (for example `framer-motion`).
-- `public/`: static assets (`public/video`, `public/logos`, `public/partners`).
+- `public/`: static assets (`public/photos`, `public/logos`, `public/partners`).
 - `docs/plans/`: implementation/design planning notes.
 
 ## Build, Test, and Development Commands

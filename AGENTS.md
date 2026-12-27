@@ -46,20 +46,31 @@ Use npm scripts from `package.json`:
   - screenshots/video for UI-impacting changes.
 
 ## Issue Tracking with Beads
-This repo uses [Beads](https://beads.gascity.com/) (`bd`) to track work. Set it up once on each machine:
+[Beads](https://beads.gascity.com/) (`bd`) is the main issue tracker for this repo. Do not add new work to GitHub Issues.
+
+Set it up once on each machine:
 
 ```bash
-npm install -g @beads/bd   # tested with 1.4.2
-bd bootstrap               # creates the local database, or downloads existing issues
-bd setup claude            # optional: loads Beads context into Claude Code
+npm install -g @beads/bd              # tested with 1.4.2
+git ls-remote origin refs/dolt/data   # must print a line, see "First upload" if it is empty
+bd bootstrap                          # downloads the existing issues
+git config core.hooksPath .githooks   # syncs issues on git pull and git push
+bd setup claude                       # optional: loads Beads context into Claude Code
 ```
+
+**First upload.** Do this once, from one computer only. Run `bd bootstrap`, create an issue, then run `bd dolt push`. A second computer that runs `bd bootstrap` before this starts a separate history that does not merge.
 
 Daily commands:
 - `bd ready`: list work with no open blockers.
 - `bd create "Title" -t task -p 2 --description "Details"`: add an issue.
-- `bd update <id> --claim` and `bd close <id>`: start and finish an issue.
-- `bd dolt pull` and `bd dolt push`: sync issues with GitHub.
+- `bd update <id> --claim`, then `bd sync`: claim an issue before you start it.
+- `bd close <id>`: finish an issue.
+- `bd sync`: pull, check for conflicts and push. Run it before you switch computers.
 
-**This repo is public, so `bd dolt push` makes every issue public.** Never put customer details, credentials or private messages in an issue. Agents must ask before they run `bd dolt push`.
+The hooks in `.githooks/` run `bd sync` before `git push` and after a `git pull` that brings in commits. They never block Git. If a sync fails, they print a line that starts with `[beads]`. If two people edit the same field, the later edit wins without a warning.
+
+Leave `dolt.auto-push` off. The Beads docs warn that simultaneous pushes can corrupt the shared history.
+
+**This repo is public, so syncing makes every issue public.** With the hooks on, `git push` does this too. Never put customer details, credentials or private messages in an issue. Agents must ask before they run `bd sync` or `bd dolt push`.
 
 Beads sends anonymous usage metrics by default. Run `bd metrics off` to stop them.

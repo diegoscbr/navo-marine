@@ -32,7 +32,7 @@ const productViewImages = [
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params
   const product = await getStorefrontProductBySlug(slug)
-  if (!product) return { title: 'Product Not Found | NAVO Marine Technologies' }
+  if (!product) return { title: 'Product not found | NAVO Marine Technologies' }
   return {
     title: `${product.name} | NAVO Marine Technologies`,
     description: product.descriptionShort,

@@ -36,7 +36,7 @@ export async function generateMetadata({
   const cb = typeof params.callbackUrl === 'string' ? params.callbackUrl : null
   const context = await decodeCallback(cb)
   return {
-    title: 'Sign In | NAVO Marine Technologies',
+    title: 'Sign in | NAVO Marine Technologies',
     robots: context ? { index: false, follow: false } : undefined,
   }
 }
@@ -79,7 +79,7 @@ export default async function LoginPage({
               Sign in to complete your {context.summary.contextLabel.toLowerCase()}
             </h1>
             <p className="mt-2 text-sm text-white/50">
-              We use Google sign-in to securely save your reservation. No password needed.
+              We use Google sign-in to save your reservation. No password needed.
             </p>
             <div className="mt-6">
               <GoogleSignInButton callbackUrl={context.callbackUrl} />
@@ -93,9 +93,9 @@ export default async function LoginPage({
           </>
         ) : (
           <>
-            <h1 className="font-heading text-3xl font-semibold text-white">Sign In</h1>
+            <h1 className="font-heading text-3xl font-semibold text-white">Sign in</h1>
             <p className="mt-3 text-sm text-white/60">
-              Sign in to NAVO Marine — manage your reservations and event history.
+              Sign in to see your reservations and event history.
             </p>
             <p className="mt-1 text-xs text-white/40">
               We use Google sign-in. No password needed.

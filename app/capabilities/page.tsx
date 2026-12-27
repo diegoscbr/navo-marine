@@ -6,7 +6,7 @@ import { DataCapabilities } from '@/components/sections/DataCapabilities'
 
 export const metadata: Metadata = {
   title: 'Capabilities | NAVO Marine Technologies',
-  description: 'Advanced race management, data infrastructure, and performance analytics for high-performance sailing.',
+  description: 'Atlas 2 setup, race management and race data analysis from NAVO Marine.',
 }
 
 export default function CapabilitiesPage() {

@@ -11,7 +11,7 @@ describe('Navbar', () => {
 
   it('renders NAVO logo', () => {
     render(<Navbar />)
-    expect(screen.getByRole('link', { name: /NAVO Marine Technologies — home/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /NAVO Marine Technologies home/i })).toBeInTheDocument()
   })
 
   it('renders Capabilities nav link pointing to /capabilities', () => {

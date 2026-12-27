@@ -2,8 +2,8 @@ import Image from 'next/image'
 
 const trustSignals = [
   {
-    label: 'OFFICIAL BRAND PARTNER',
-    name: 'Vakaros Atlas 2',
+    label: 'Official brand partner',
+    name: 'Vakaros',
     logoSrc: '/partners/2.png',
     logoWidth: 528,
     logoHeight: 100,
@@ -11,17 +11,12 @@ const trustSignals = [
     logoWrapperClassName: 'h-10 w-[100px]',
   },
   {
-    label: 'PREMIER PARTNER',
+    label: 'Premier partner',
     name: 'UR SAILING',
-    logoSrc: '/partners/Cyclops-Marine-RGB.png',
-    logoWidth: 140,
-    logoHeight: 49,
-    logoClassName: 'h-10 w-auto object-contain',
-    logoWrapperClassName: 'h-10',
-  },
-  {
-    label: 'POWERED BY',
-    name: 'SailViewer',
+    logoSrc: '/partners/ur-sailing-white.png',
+    logoWidth: 850,
+    logoHeight: 229,
+    logoClassName: 'h-8 w-auto object-contain',
     logoWrapperClassName: 'h-10',
   },
 ]
@@ -33,7 +28,7 @@ export function AuthorityStrip() {
         <ul className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:gap-16">
           {trustSignals.map((signal) => (
             <li key={signal.name} className="flex flex-col items-center gap-1 text-center">
-              <span className="text-xs font-medium uppercase tracking-widest text-white/40">
+              <span className="text-xs font-medium uppercase tracking-widest text-white/70">
                 {signal.label}
               </span>
               <div

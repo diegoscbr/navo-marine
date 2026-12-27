@@ -5,17 +5,17 @@ describe('VakarosSection', () => {
   it('renders heading with official partner claim', () => {
     render(<VakarosSection />)
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
-      'Official Vakaros Atlas 2 Partner'
+      'Official Vakaros partner'
     )
   })
 
   it('renders all 5 service items', () => {
     render(<VakarosSection />)
-    expect(screen.getByText(/certified integration/i)).toBeInTheDocument()
-    expect(screen.getByText(/calibration services/i)).toBeInTheDocument()
-    expect(screen.getByText(/deployment strategy/i)).toBeInTheDocument()
+    expect(screen.getByText(/atlas 2 integration/i)).toBeInTheDocument()
+    expect(screen.getByText(/calibration/i)).toBeInTheDocument()
+    expect(screen.getByText(/deployment planning/i)).toBeInTheDocument()
     expect(screen.getByText(/team training/i)).toBeInTheDocument()
-    expect(screen.getByText(/system optimization/i)).toBeInTheDocument()
+    expect(screen.getByText(/system tuning/i)).toBeInTheDocument()
   })
 
   it('renders Reserve Units CTA linking to /reserve', () => {

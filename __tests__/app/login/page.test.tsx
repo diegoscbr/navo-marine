@@ -67,7 +67,7 @@ describe('/login page', () => {
     loadOrderSummary.mockResolvedValue({
       contextLabel: 'Purchase',
       callbackUrlPathLabel: 'product page',
-      lineItems: [{ label: 'Vakaros Atlas 2 — Qty 1' }],
+      lineItems: [{ label: 'Vakaros Atlas 2, quantity 1' }],
       totalCents: 99500,
     })
     const cb = '/products/atlas-2?reservation_type=purchase&product_id=atlas-2&quantity=1&warranty_selected=false'

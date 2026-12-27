@@ -4,6 +4,21 @@ All notable changes to navo-marine are documented here.
 
 ## [Unreleased]
 
+### Added
+- Beads (`bd`) issue tracking. Setup steps are in `AGENTS.md`.
+- "Used by" band on the landing page and `/about` with Coconut Grove Sailing Club.
+- **Event evidence on the landing page**: a band under the hero, styled like the partner strip, lists three partner events with logos. Each item links to its sources.
+- **About page** at `/about`, linked from the navbar: event cards with NAVO's exact role, sourced numbers and links to the organizer documents.
+- **Evidence rules in code** (`lib/evidence/events.ts`): unconfirmed events and unsourced numbers cannot reach the site, roles stated only by NAVO are labelled, and an upcoming event drops off after its last day.
+- `scripts/verify-evidence.mjs` recounts published numbers from the raw result files.
+
+### Fixed
+- Removed SailViewer from the partner strip.
+- Atlas 2 accuracy now matches the Vakaros figure, 25 centimeters with RaceSense.
+- Rewrote site and booking email copy in plain language, with one name for each service.
+- The Premier Partner slot showed the Cyclops Marine logo. It now shows the UR Sailing logo.
+- Products page photo description named the NAVO team. The photo shows the 2024 J/70 World Championship fleet.
+
 ## [1.0.2.0] - 2026-07-22
 
 ### Fixed

@@ -7,7 +7,7 @@ import { ReserveBookingUI } from './ReserveBookingUI'
 
 export const metadata: Metadata = {
   title: 'Reserve Vakaros Atlas 2 | NAVO Marine Technologies',
-  description: 'Book your Vakaros Atlas 2 rental for an upcoming event or custom dates.',
+  description: 'Rent a Vakaros Atlas 2 for an upcoming event or custom dates.',
 }
 
 // Events/windows are admin-managed — render per request, never prerender
@@ -31,7 +31,7 @@ export default async function ReservePage() {
             Reserve Vakaros Atlas 2
           </h1>
           <p className="mt-4 text-lg text-white/70">
-            Choose an upcoming event or select custom dates. Secure your unit with a one-time rental fee.
+            Rent a unit for an upcoming event, or contact us about custom dates.
           </p>
         </div>
 

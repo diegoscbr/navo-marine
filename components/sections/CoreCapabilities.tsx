@@ -5,22 +5,24 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 
 const capabilities = [
   {
-    title: 'Performance Technology',
-    description:
-      'Official Vakaros Atlas 2 integration. Onboard systems optimization, instrumentation configuration, and athlete-level calibration.',
-    items: ['Atlas 2 Integration', 'Systems Optimization', 'Instrumentation Config', 'Athlete Calibration'],
+    title: 'Atlas 2 setup',
+    description: 'We set up Vakaros Atlas 2 units for your boat and crew.',
+    items: ['Atlas 2 integration', 'Instrument configuration', 'System tuning', 'Calibration'],
   },
   {
-    title: 'Race Management Services',
-    description:
-      'End-to-end regatta execution. Live tracking, course analytics, data-enabled officiating, and fleet coordination systems.',
-    items: ['Live Fleet Tracking', 'Course Analytics', 'Data-Enabled Officiating', 'Fleet Coordination'],
+    title: 'Race management',
+    description: 'We help clubs and classes manage regattas with Vakaros RaceSense.',
+    items: [
+      'Live fleet tracking',
+      'Course analysis',
+      'Officiating with race data',
+      'Fleet coordination',
+    ],
   },
   {
-    title: 'Marine Data Intelligence',
-    description:
-      'Post-race analytics, performance modeling, and tactical breakdown with environmental condition integration.',
-    items: ['Post-Race Analytics', 'Performance Modeling', 'Tactical Breakdown', 'Custom Dashboards'],
+    title: 'Race data analysis',
+    description: 'We study the race data together with the wind and current.',
+    items: ['Post-race analysis', 'Performance modeling', 'Tactical breakdown', 'Custom dashboards'],
   },
 ]
 
@@ -28,7 +30,7 @@ export function CoreCapabilities() {
   return (
     <section id="capabilities" className="py-24 bg-navy-900">
       <div className="mx-auto max-w-7xl px-6">
-        <SectionHeader heading="Built for High-Performance Sailing." />
+        <SectionHeader heading="What NAVO does" />
 
         <div className="grid gap-8 md:grid-cols-3">
           {capabilities.map((cap, i) => (

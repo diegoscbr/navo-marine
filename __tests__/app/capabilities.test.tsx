@@ -12,13 +12,13 @@ afterAll(() => { jest.restoreAllMocks() })
 describe('/capabilities page', () => {
   it('renders CoreCapabilities heading', () => {
     render(<CapabilitiesPage />)
-    expect(screen.getByRole('heading', { name: /built for high-performance/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /what navo does/i })).toBeInTheDocument()
   })
 
   it('renders DataCapabilities heading', () => {
     render(<CapabilitiesPage />)
     expect(
-      screen.getByRole('heading', { name: /advanced data infrastructure/i })
+      screen.getByRole('heading', { name: /race data during and after the event/i })
     ).toBeInTheDocument()
   })
 })

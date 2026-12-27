@@ -42,19 +42,19 @@ describe('formatDateRange', () => {
   })
 
   it('formats same month + year as a compressed range', () => {
-    expect(formatDateRange('2026-03-20', '2026-03-24')).toBe('Mar 20–24, 2026')
+    expect(formatDateRange('2026-03-20', '2026-03-24')).toBe('Mar 20 to 24, 2026')
   })
 
   it('formats same year, different month as two dates', () => {
-    expect(formatDateRange('2026-03-28', '2026-04-02')).toBe('Mar 28 – Apr 2, 2026')
+    expect(formatDateRange('2026-03-28', '2026-04-02')).toBe('Mar 28 to Apr 2, 2026')
   })
 
   it('formats different years with full dates on both sides', () => {
-    expect(formatDateRange('2025-12-30', '2026-01-05')).toBe('Dec 30, 2025 – Jan 5, 2026')
+    expect(formatDateRange('2025-12-30', '2026-01-05')).toBe('Dec 30, 2025 to Jan 5, 2026')
   })
 
   it('never emits the broken "year (day: N)" intl artifact', () => {
     expect(formatDateRange('2026-06-25', '2026-06-27')).not.toMatch(/day:/i)
-    expect(formatDateRange('2026-06-25', '2026-06-27')).toBe('Jun 25–27, 2026')
+    expect(formatDateRange('2026-06-25', '2026-06-27')).toBe('Jun 25 to 27, 2026')
   })
 })

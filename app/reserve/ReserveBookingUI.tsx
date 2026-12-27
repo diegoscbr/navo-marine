@@ -155,7 +155,7 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
               : 'text-white/50 hover:text-white/70'
           }`}
         >
-          Rent for an Event
+          Rent for an event
         </button>
         <button
           onClick={() => setActiveTab('custom')}
@@ -165,7 +165,7 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
               : 'text-white/50 hover:text-white/70'
           }`}
         >
-          Custom Dates
+          Custom dates
         </button>
       </div>
 
@@ -174,13 +174,13 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
         <div className="rounded-xl border border-white/10 bg-white/5 p-8 text-center">
           <p className="text-white/80 font-medium">Need custom dates?</p>
           <p className="mt-2 text-sm text-white/50">
-            Custom rentals are handled as direct invoices. Reach out and we&apos;ll set everything up for you.
+            We invoice custom rentals directly. Send us your dates and we&apos;ll set up the rental.
           </p>
           <Link
             href="/contact"
             className="glass-btn glass-btn-primary mt-6 inline-flex px-8 py-3 text-sm font-medium"
           >
-            Contact Us
+            Contact NAVO
           </Link>
           <p className="mt-4 text-xs text-white/30">619-288-9746 · info@navomarine.com</p>
         </div>
@@ -190,7 +190,7 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
       {activeTab === 'event' && (
         <div className="space-y-6">
           <label className="block">
-            <span className="text-sm text-white/60 mb-2 block">Select Event</span>
+            <span className="text-sm text-white/60 mb-2 block">Select event</span>
             <select
               value={selectedEventId}
               onChange={(e) => setSelectedEventId(e.target.value)}
@@ -199,7 +199,7 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
               <option value="">Choose an event...</option>
               {events.map((evt) => (
                 <option key={evt.id} value={evt.id}>
-                  {evt.name} — {evt.location} ({evt.start_date} to {evt.end_date})
+                  {evt.name}, {evt.location} ({evt.start_date} to {evt.end_date})
                 </option>
               ))}
             </select>
@@ -243,11 +243,11 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
         </div>
       )}
 
-      {/* Sail Number and submit — only shown on event tab */}
+      {/* Sail number and submit — only shown on event tab */}
       {activeTab === 'event' && (
         <>
           <label className="block mt-6">
-            <span className="text-sm text-white/60 mb-2 block">Confirmation Email</span>
+            <span className="text-sm text-white/60 mb-2 block">Confirmation email</span>
             <input
               type="email"
               value={emailValue}
@@ -255,11 +255,11 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
               placeholder="email@example.com"
               className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/30"
             />
-            <p className="mt-1 text-xs text-white/30">Booking confirmation will be sent here</p>
+            <p className="mt-1 text-xs text-white/30">We send your booking confirmation here</p>
           </label>
 
           <label className="block mt-6">
-            <span className="text-sm text-white/60 mb-2 block">Sail Number</span>
+            <span className="text-sm text-white/60 mb-2 block">Sail number</span>
             <input
               type="text"
               value={sailNumber}
@@ -274,13 +274,13 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
           )}
 
           {selectedEventId && !eventProduct && (
-            <p className="mt-4 text-sm text-red-400">This event does not have a reservable product allocation.</p>
+            <p className="mt-4 text-sm text-red-400">No units are available to reserve for this event.</p>
           )}
 
           <div className="mt-8">
             {status === 'unauthenticated' && (
               <p className="mb-2 text-center text-xs text-white/40">
-                You&rsquo;ll sign in with Google to complete.
+                You&apos;ll sign in with Google to complete.
               </p>
             )}
             {status === 'authenticated' && session?.user && (

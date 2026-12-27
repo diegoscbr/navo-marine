@@ -3,6 +3,7 @@ import { Footer } from '@/components/layout/Footer'
 import { Hero } from '@/components/sections/Hero'
 import { EvidenceStrip } from '@/components/sections/EvidenceStrip'
 import { AuthorityStrip } from '@/components/sections/AuthorityStrip'
+import { UsedBy } from '@/components/sections/UsedBy'
 import { VakarosSection } from '@/components/sections/VakarosSection'
 import { publishedEvents } from '@/lib/evidence/events'
 
@@ -20,6 +21,7 @@ export default function Page() {
           <EvidenceStrip events={publishedEvents()} />
         </div>
         <AuthorityStrip />
+        <UsedBy />
         <VakarosSection />
       </main>
       <Footer />

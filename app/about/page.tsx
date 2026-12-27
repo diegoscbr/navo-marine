@@ -3,27 +3,17 @@ import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { Button } from '@/components/ui/Button'
 import { EventRecord } from '@/components/sections/EventRecord'
+import { UsedBy } from '@/components/sections/UsedBy'
 import { publishedEvents, showDrafts } from '@/lib/evidence/events'
 
 export const metadata: Metadata = {
   title: 'About | NAVO Marine Technologies',
   description:
-    'Events NAVO Marine has partnered on with Vakaros Atlas 2 and RaceSense, with links to event documents.',
+    'NAVO Marine is an official Vakaros partner. See the regattas we worked on and the documents behind each one.',
 }
 
 // Rebuild daily so an upcoming event drops off once its last day has passed.
 export const revalidate = 86400
-
-const roles = [
-  {
-    term: 'Event partner',
-    meaning: 'NAVO worked on the event with its organizer or class. The organizer ran the racing.',
-  },
-  {
-    term: 'Supplied rental units',
-    meaning: 'NAVO was the event’s source for Atlas 2 rentals. The organizer ran the racing.',
-  },
-]
 
 export default function AboutPage() {
   return (
@@ -36,32 +26,17 @@ export default function AboutPage() {
               About NAVO Marine
             </h1>
             <p className="mt-6 max-w-3xl text-lg text-white/85">
-              NAVO Marine rents Vakaros Atlas 2 units to sailors and offers RaceSense management to
-              clubs and classes. Below are events we have partnered on, with links to check the details.
+              NAVO Marine is an official Vakaros partner. We sell and rent Atlas 2 units, and we offer
+              race management for clubs and classes.
             </p>
           </div>
         </section>
 
         <EventRecord events={publishedEvents()} />
 
-        <section aria-labelledby="roles" className="pb-16">
-          <div className="mx-auto max-w-5xl px-6">
-            <h2
-              id="roles"
-              className="font-heading text-3xl font-semibold tracking-tight text-white sm:text-4xl"
-            >
-              What each role means
-            </h2>
-            <dl className="mt-6 max-w-3xl divide-y divide-white/10">
-              {roles.map((role) => (
-                <div key={role.term} className="py-4">
-                  <dt className="text-base font-semibold text-white">{role.term}</dt>
-                  <dd className="mt-1 text-base text-white/85">{role.meaning}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
+        <div className="mb-16">
+          <UsedBy />
+        </div>
 
         {showDrafts() && (
           <section aria-labelledby="team" className="pb-16">
@@ -85,7 +60,7 @@ export default function AboutPage() {
               Planning a regatta?
             </h2>
             <p className="mt-4 max-w-3xl text-lg text-white/85">
-              Tell us the class, dates and expected fleet size.
+              Send us the class, dates and expected fleet size.
             </p>
             <div className="mt-8">
               <Button variant="primary" href="/contact">

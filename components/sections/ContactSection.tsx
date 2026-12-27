@@ -11,13 +11,13 @@ export function ContactSection() {
               Work with NAVO.
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-white/70">
-              We work with competitive sailing teams and race organizers to deploy Atlas 2 instrumentation, build data infrastructure, and run race management programs.
+              We set up Atlas 2 units, build race data systems and provide race management for sailing teams and race organizers.
             </p>
 
             <ul className="mt-8 space-y-4">
               {[
                 { label: 'Who we work with', value: 'Offshore teams, regattas, sailing academies' },
-                { label: 'What to expect', value: 'Response within one business day' },
+                { label: 'What to expect', value: 'A reply within one business day' },
                 { label: 'Common inquiries', value: 'Atlas 2 orders, race management, partnerships' },
                 { label: 'Phone', value: '619-288-9746' },
               ].map(({ label, value }) => (
@@ -35,7 +35,7 @@ export function ContactSection() {
               Send us a message
             </h3>
             <p className="mt-4 text-sm text-white/60">
-              Tell us about your program and what you&apos;re looking to accomplish. We&apos;ll follow up with next steps.
+              Tell us about your team or event and what you need.
             </p>
             <div className="mt-10">
               <Button variant="primary" href="mailto:info@navomarine.com?subject=Partnership%20Inquiry">

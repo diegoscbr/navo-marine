@@ -44,10 +44,10 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="font-heading text-4xl font-semibold leading-tight tracking-tight text-white [text-wrap:balance] sm:text-6xl lg:text-7xl"
         >
-          Technology That{' '}
+          Technology that{' '}
           <br className="hidden sm:block" />
           <span className="text-marine-300">
-            Moves Sailing Forward.
+            moves sailing forward.
           </span>
         </motion.h1>
 
@@ -58,7 +58,7 @@ export function Hero() {
           className="mt-10 flex items-center justify-center"
         >
           <Button variant="primary" href="/capabilities">
-            Explore Our Capabilities
+            Explore our capabilities
           </Button>
         </motion.div>
       </div>

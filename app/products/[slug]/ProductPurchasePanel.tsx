@@ -166,7 +166,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
       </div>
       {status === 'unauthenticated' && (
         <p className="mt-3 text-center text-xs text-white/40">
-          You&rsquo;ll sign in with Google to complete.
+          You&apos;ll sign in with Google to complete.
         </p>
       )}
       {status === 'authenticated' && sessionData?.user && (
@@ -180,7 +180,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         disabled={purchasing}
         className="glass-btn glass-btn-primary mt-4 w-full px-6 py-3 text-sm font-medium disabled:opacity-60"
       >
-        {purchasing ? 'Redirecting to checkout…' : 'Buy Now'}
+        {purchasing ? 'Redirecting to checkout...' : 'Buy now'}
       </button>
       {purchaseError && (
         <p className="mt-2 text-xs text-red-400">{purchaseError}</p>
@@ -189,19 +189,18 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         href="/contact"
         className="glass-btn glass-btn-ghost mt-3 inline-flex w-full justify-center px-6 py-3 text-sm font-medium"
       >
-        Contact Sales
+        Contact NAVO
       </Link>
 
       <p className="mt-4 text-xs text-white/40">
-        Qi charger is not included in the box. You can use any Qi-compatible charging pad, or add one
+        The box does not include a Qi charger. You can use any Qi-compatible charging pad, or add one
         at checkout when purchasing is live.
       </p>
       <p className="mt-2 text-xs text-white/40">
         Need a rental instead?{' '}
         <Link className="inline-flex min-h-11 items-center text-marine-400 underline-offset-4 hover:underline" href="/reserve">
-          Rental
+          Reserve a unit
         </Link>
-        .
       </p>
     </motion.aside>
   )

@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import {
   EVIDENCE_EVENTS,
   STATUS_LABELS,
+  USED_BY,
   isPublishable,
   publishedEvents,
   showDrafts,
@@ -35,10 +36,9 @@ describe('event evidence', () => {
     }
   })
 
-  it('has a file for every class logo', () => {
-    for (const event of EVIDENCE_EVENTS) {
-      if (!event.classLogo) continue
-      expect(existsSync(join(process.cwd(), 'public', event.classLogo.src))).toBe(true)
+  it('has a file for every logo', () => {
+    for (const { logo } of [...EVIDENCE_EVENTS, ...USED_BY]) {
+      expect(existsSync(join(process.cwd(), 'public', logo.src))).toBe(true)
     }
   })
 
@@ -67,7 +67,7 @@ describe('event evidence', () => {
     expect(isPublishable(midwinters, new Date('2027-02-16T12:00:00Z'))).toBe(false)
   })
 
-  it('labels a role that rests on NAVO’s word alone', () => {
+  it('labels a role that rests on the word of NAVO alone', () => {
     const howler = EVIDENCE_EVENTS.find((event) => event.id === 'halloween-howler-2026')
     expect(howler?.status).toBe('stated')
     expect(isPublishable(howler as EvidenceEvent)).toBe(true)

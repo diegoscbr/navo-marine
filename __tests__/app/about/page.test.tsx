@@ -23,7 +23,7 @@ describe('About page', () => {
     render(<AboutPage />)
     const card = screen.getByRole('listitem', { name: 'Snipe World Championship 2026' })
     expect(card).toHaveAttribute('id', 'snipe-worlds-2026')
-    expect(card).toHaveTextContent('NAVO’s role: supplied rental units.')
+    expect(card).toHaveTextContent("NAVO's role: event partner. NAVO supplied rental Atlas 2 units.")
     expect(card).toHaveTextContent('88 entries, 9 races')
     expect(within(card).getByRole('link', { name: /final results/i })).toHaveAttribute(
       'href',
@@ -34,14 +34,14 @@ describe('About page', () => {
   it('marks the Club 420 Midwinters as upcoming and gives no numbers', () => {
     render(<AboutPage />)
     const card = screen.getByRole('listitem', { name: 'Club 420 Midwinters 2027' })
-    expect(card).toHaveTextContent('NAVO’s role: upcoming rental supplier.')
+    expect(card).toHaveTextContent("NAVO's role: event partner. NAVO will supply")
     expect(card).not.toHaveTextContent(/\d+ (boats|entries)/)
   })
 
   it('says when the Halloween Howler role is stated by NAVO', () => {
     render(<AboutPage />)
     const card = screen.getByRole('listitem', { name: 'Halloween Howler 2026' })
-    expect(card).toHaveTextContent('NAVO’s role: event partner.')
+    expect(card).toHaveTextContent("NAVO's role: event partner.")
     expect(card).toHaveTextContent('216 entries')
     expect(card).toHaveTextContent('Role stated by NAVO.')
   })

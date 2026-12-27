@@ -9,18 +9,18 @@ type Props = {
 const PACKAGE_META: Record<string, { image: string; description: string; equipment: string[] }> = {
   'race-committee-package': {
     image: '/rc-standard.jpg',
-    description: 'Essential tablet tools for race committee operations at any regatta.',
-    equipment: ['1× Committee Tablet'],
+    description: 'A committee tablet with race software installed.',
+    equipment: ['1× committee tablet'],
   },
   'rc-wl-course-package': {
     image: '/windward-leeward-new.jpg',
-    description: 'Full Atlas 2 fleet deployment for windward-leeward course management.',
-    equipment: ['5× Atlas 2 Units', '1× Committee Tablet'],
+    description: 'Atlas 2 units and a committee tablet for windward-leeward racing.',
+    equipment: ['5× Atlas 2 units', '1× committee tablet'],
   },
   'racesense-management-services': {
     image: '/race-management-official.jpg',
-    description: 'Human-led race orchestration with full data platform. Expenses invoiced separately.',
-    equipment: ['Dedicated Race Director', 'Full Data Platform'],
+    description: 'NAVO sends a race director and provides the data platform during your event.',
+    equipment: ['Dedicated race director on site', 'Data platform during the event'],
   },
 }
 
@@ -69,7 +69,7 @@ export function PackageCards({ products, onSelect }: Props) {
 
               {isHold && (
                 <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-300">
-                  <strong>Payment hold</strong> — expenses invoiced separately after the event.
+                  <strong>Payment hold.</strong> We invoice expenses separately after the event.
                 </div>
               )}
 

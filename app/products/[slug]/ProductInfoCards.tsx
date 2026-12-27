@@ -14,7 +14,7 @@ type ProductInfoCardsProps = {
 }
 
 const cards = [
-  { key: 'box', label: 'In the Box' },
+  { key: 'box', label: 'In the box' },
   { key: 'warranty', label: 'Warranty' },
   { key: 'rental', label: 'Rental' },
   { key: 'support', label: 'Support' },
@@ -24,7 +24,7 @@ export function ProductInfoCards({ product, warranty }: ProductInfoCardsProps) {
   const contents: Record<string, React.ReactNode> = {
     box: product.inTheBox.join(', '),
     warranty: `Optional Vakaros Care at ${formatUSD(warranty?.priceCents ?? 0)}.`,
-    rental: `Event rentals start at ${formatUSD(product.rentalPolicy?.rentalPriceCents ?? 0)} with sail number capture.`,
+    rental: `Event rentals start at ${formatUSD(product.rentalPolicy?.rentalPriceCents ?? 0)}. Enter your sail number when you book.`,
     support: (
       <>
         User manual and setup resources are available at{' '}

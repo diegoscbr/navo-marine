@@ -11,7 +11,7 @@ describe('Hero', () => {
   it('renders primary headline', () => {
     render(<Hero />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Technology That Moves Sailing Forward.'
+      'Technology that moves sailing forward.'
     )
   })
 

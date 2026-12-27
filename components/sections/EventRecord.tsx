@@ -1,4 +1,4 @@
-import { ClassMark } from '@/components/ui/ClassMark'
+import { LogoMark } from '@/components/ui/LogoMark'
 import { ROLE_LABELS, STATUS_LABELS, type EvidenceEvent } from '@/lib/evidence/events'
 
 type EventRecordProps = {
@@ -14,8 +14,8 @@ function EventCard({ event }: { event: EvidenceEvent }) {
       aria-labelledby={headingId}
       className="scroll-mt-24 rounded-xl border border-white/[0.08] bg-navy-800 p-6"
     >
-      <div className="flex h-8 items-center">
-        <ClassMark event={event} />
+      <div className="flex min-h-8 items-center">
+        <LogoMark logo={event.logo} />
       </div>
 
       <h3 id={headingId} className="mt-4 font-heading text-2xl font-semibold text-white">
@@ -27,11 +27,7 @@ function EventCard({ event }: { event: EvidenceEvent }) {
 
       <p className="mt-4 text-base text-white/85">
         <strong className="font-semibold text-white">
-          NAVO’s role:{' '}
-          {event.timing === 'upcoming'
-            ? 'upcoming rental supplier'
-            : event.role && ROLE_LABELS[event.role].toLowerCase()}
-          .
+          NAVO&apos;s role: {event.role && ROLE_LABELS[event.role].toLowerCase()}.
         </strong>{' '}
         {event.summary}
       </p>
@@ -77,11 +73,11 @@ export function EventRecord({ events }: EventRecordProps) {
           id="event-record"
           className="font-heading text-3xl font-semibold tracking-tight text-white sm:text-4xl"
         >
-          Events you can check
+          Event partner
         </h2>
         <p className="mt-4 max-w-3xl text-lg text-white/85">
-          Each card links to the event’s own notices, results or reports. Where those do not name
-            our role, the card says so.
+          NAVO worked on each event with its organizer or class. The organizer ran the racing. Each
+          card links to a document about the event. If no document names our role, the card says so.
         </p>
         <ul className="mt-10 flex flex-col gap-6">
           {events.map((event) => (

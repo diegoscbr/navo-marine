@@ -15,19 +15,14 @@ describe('EvidenceStrip', () => {
     }
   })
 
-  it('shows three regattas with class logos under one heading', () => {
+  it('shows three regattas with logos under one heading', () => {
     render(<EvidenceStrip events={events} />)
     expect(screen.getAllByRole('listitem')).toHaveLength(3)
     expect(screen.getAllByText('Event partner')).toHaveLength(1)
     expect(screen.getByRole('heading', { name: 'Event partner' })).toBeInTheDocument()
-    for (const name of ['Snipe class', 'Club 420 class', 'Optimist class']) {
+    for (const name of ['Snipe class', 'Club 420 class', 'Howler Regatta, Coconut Grove Sailing Club']) {
       expect(screen.getByRole('img', { name })).toBeInTheDocument()
     }
-  })
-
-  it('shows the class name when an event has no logo', () => {
-    render(<EvidenceStrip events={[{ ...events[0], classLogo: undefined }]} />)
-    expect(screen.getByText('Snipe')).toBeInTheDocument()
   })
 
   it('renders nothing when there are no events', () => {

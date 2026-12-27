@@ -55,7 +55,7 @@ export async function handleRentalEvent(
   if (!availability.available) {
     return {
       status: 409,
-      body: { error: 'Sold out — no capacity remaining', availability },
+      body: { error: 'Sold out. No units remain.', availability },
     }
   }
 
@@ -134,7 +134,7 @@ export async function handleRentalEvent(
             currency: 'usd',
             unit_amount: totalCents,
             product_data: {
-              name: 'Atlas 2 Rental — Event',
+              name: 'Atlas 2 rental, event',
               description: `Sail #${sail_number}`,
             },
           },

@@ -9,11 +9,11 @@ import { ProductTile } from './ProductTile'
 export const metadata: Metadata = {
   title: 'Products | NAVO Marine Technologies',
   description:
-    'Race-grade instrumentation and full-service race management. Vakaros Atlas 2, Race Committee tablet packages, windward-leeward course deployments, and RaceSense management services.',
+    'Buy or rent the Vakaros Atlas 2, or book a race management package for your regatta.',
   openGraph: {
     title: 'Products | NAVO Marine Technologies',
     description:
-      'Race-grade instrumentation and full-service race management for competitive sailing teams.',
+      'Buy or rent the Vakaros Atlas 2, or book a race management package for your regatta.',
     images: ['/products/atlas2/basic.png'],
   },
 }
@@ -45,12 +45,12 @@ const PRODUCT_DISPLAY: Record<string, ProductDisplay> = {
     eyebrow: 'Vakaros Atlas 2',
     eyebrowLogo: '/partners/2.png',
     eyebrowLogoAlt: 'Vakaros',
-    tagline: 'The Future of Sailing Technology.',
+    tagline: 'Position, heading and start-line data on one display.',
     description:
-      'The Atlas 2 is the first sailing instrument that tracks your boat\'s position, heading, and start-line timing with positional accuracy of up to 50 centimeters.',
+      'The Atlas 2 tracks your boat\'s position, heading and start-line timing. With RaceSense, its position is accurate to 25 centimeters.',
     bullets: [
       'Dual-band L1 + L5 GNSS positioning',
-      'Start, compass, and lift/header modes',
+      'Start, compass and lift/header modes',
       'Pairs with the Vakaros mobile app',
     ],
     image: '/products/atlas2/basic.png',
@@ -65,13 +65,13 @@ const PRODUCT_DISPLAY: Record<string, ProductDisplay> = {
     order: 0,
   },
   'race-committee-package': {
-    eyebrow: 'Race Committee',
-    tagline: 'Essential tablet tools for any regatta.',
+    eyebrow: 'Race committee',
+    tagline: 'A tablet set up for the race committee.',
     description:
-      'A pre-configured committee tablet with the software your signal boat actually needs — ready to deploy the moment it arrives.',
+      'The committee tablet arrives with race software installed for your signal boat.',
     bullets: [
-      '1× Committee tablet, pre-configured',
-      'Capacity for up to 3 concurrent events',
+      '1× committee tablet, set up before delivery',
+      'Runs up to 3 events at the same time',
       'Onboarding and remote support included',
     ],
     image: '/rc-standard.jpg',
@@ -79,35 +79,35 @@ const PRODUCT_DISPLAY: Record<string, ProductDisplay> = {
     primaryHref: '/packages',
     primaryLabel: 'Book package',
     secondaryHref: '/packages',
-    secondaryLabel: 'See what’s included',
+    secondaryLabel: 'See what\'s included',
     order: 1,
   },
   'rc-wl-course-package': {
-    eyebrow: 'Windward / Leeward',
-    tagline: 'Full Atlas 2 deployment for course management.',
+    eyebrow: 'Windward-leeward',
+    tagline: 'Atlas 2 units for course management.',
     description:
-      'A complete instrumented course — Atlas 2 units, a committee tablet, and setup support — purpose-built for windward-leeward racing.',
+      'Atlas 2 units, a committee tablet and setup support for windward-leeward racing.',
     bullets: [
-      '5× Atlas 2 units + 1× Committee tablet',
-      'Optimized for W/L course racing',
-      'Pre-event setup and on-call support',
+      '5× Atlas 2 units',
+      '1× committee tablet',
+      'Setup before the event and on-call support',
     ],
     image: '/windward-leeward-new.jpg',
-    imageAlt: 'Windward / leeward course with sailboats rounding under spinnaker',
+    imageAlt: 'Windward-leeward course with sailboats rounding under spinnaker',
     primaryHref: '/packages',
     primaryLabel: 'Book package',
     secondaryHref: '/packages',
-    secondaryLabel: 'See what’s included',
+    secondaryLabel: 'See what\'s included',
     order: 2,
   },
   'racesense-management-services': {
-    eyebrow: 'Full-service',
-    tagline: 'Human-led race orchestration, end to end.',
+    eyebrow: 'Race management',
+    tagline: 'A race director on site for your event.',
     description:
-      'A dedicated race director and full data platform on-site, so your club can focus on the racing instead of the logistics.',
+      'NAVO sends a race director and provides the data platform during your event.',
     bullets: [
-      'Dedicated race director on-site',
-      'Full data platform during the event',
+      'Dedicated race director on site',
+      'Data platform during the event',
       'Expenses invoiced separately after the event',
     ],
     image: '/race-management-official.jpg',
@@ -173,14 +173,13 @@ export default async function ProductsPage() {
             <div className="mx-auto max-w-7xl px-6">
               <div className="mb-12 text-center">
                 <p className="text-xs uppercase tracking-[0.28em] text-cyan-glow">
-                  Race Management
+                  Race management
                 </p>
                 <h2 className="font-heading mt-3 text-4xl font-semibold text-white sm:text-5xl">
-                  Built for race officers.
+                  Packages for race officers
                 </h2>
                 <p className="mx-auto mt-4 max-w-2xl text-base text-white/60">
-                  From a single tablet to a full fleet of Vakaros units and regatta management
-                  services, pick the package that matches your event.
+                  Book a committee tablet, a set of Atlas 2 units, or a race director on site.
                 </p>
               </div>
 

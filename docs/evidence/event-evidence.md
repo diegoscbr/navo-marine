@@ -4,7 +4,7 @@ Every event claim on the site comes from `lib/evidence/events.ts` and maps to a 
 
 ## The bar
 
-Every published event links to a document about it. NAVO's role is either named in a document from outside NAVO, or labelled on `/about` as stated by NAVO. The landing page calls all of them "Event partner".
+Every published event links to a document about it. NAVO's role is either named in a document from outside NAVO, or labelled on `/about` as stated by NAVO. Both pages call NAVO the "event partner". The card says what NAVO supplied.
 
 Status labels:
 
@@ -19,11 +19,11 @@ Checked December 27, 2026.
 
 | # | Event | Dates and venue | Organizer | Fleet | NAVO's role | Role source | Number source | Status |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Snipe World Championship 2026 | Sept 19–26, 2026, Mahón, Spain | Club Marítimo de Mahón | 88 entries, 9 races | Supplied rental units | [Notice to Competitors No. 01](https://www.racingrulesofsailing.org/notices/15449.pdf?event_id=12973), July 18, 2026 | [Final results](https://snipe.org/wp-content/uploads/2026/09/Snipe-World-Championship-INDEX-5.pdf) | Supported by documents |
-| 2 | Wawasee E Scow Open 2026 | June 13–14, 2026, Syracuse, Indiana | Wawasee Yacht Club | 38 boats, 4 races | Supplied rental units | [Notice of race](https://drive.google.com/file/d/1L6esqKYzanFRvx_Cn_wW213FeCKsoQsq/view), section 1.2.5 | [Final results](https://drive.google.com/file/d/1sKqmLx_UKvsB7NVTZ_uOK1af-r73itSx/view), also [Melges report](https://melges.com/blogs/news/takeaways-from-wawasee-e-scow-regatta) | Supported by documents, not featured |
-| 3 | Club 420 Midwinters 2027 | Feb 13–15, 2027, Jensen Beach, Florida | Club 420 Association | None published | Rental supplier, upcoming | [Event page](https://theclubspot.com/regatta/1Cyis2K2Fr) links to navomarine.com/reserve | None | Supported by documents |
-| 4 | Star World Championship 2026 | Nov 9–14, 2026, Coconut Grove, Florida | Coral Reef Yacht Club | None published | No source yet | None | None | Unconfirmed, not on the site |
-| 5 | Halloween Howler 2026 | Oct 24–25, 2026, Miami, Florida | Coconut Grove Sailing Club | 216 entries | Event partner | None. NAVO stated it on December 27, 2026 | [Vakaros report](https://www.vakaros.com/blogs/news/youth-sailing-is-changing-miami-just-proved-it), November 2, 2026 | Stated by NAVO |
+| 1 | Snipe World Championship 2026 | Sept 19 to 26, 2026, Mahón, Spain | Club Marítimo de Mahón | 88 entries, 9 races | Supplied rental units | [Notice to Competitors No. 01](https://www.racingrulesofsailing.org/notices/15449.pdf?event_id=12973), July 18, 2026 | [Final results](https://snipe.org/wp-content/uploads/2026/09/Snipe-World-Championship-INDEX-5.pdf) | Supported by documents |
+| 2 | Wawasee E Scow Open 2026 | June 13 to 14, 2026, Syracuse, Indiana | Wawasee Yacht Club | 38 boats, 4 races | Supplied rental units | [Notice of race](https://drive.google.com/file/d/1L6esqKYzanFRvx_Cn_wW213FeCKsoQsq/view), section 1.2.5 | [Final results](https://drive.google.com/file/d/1sKqmLx_UKvsB7NVTZ_uOK1af-r73itSx/view), also [Melges report](https://melges.com/blogs/news/takeaways-from-wawasee-e-scow-regatta) | Supported by documents, not featured |
+| 3 | Club 420 Midwinters 2027 | Feb 13 to 15, 2027, Jensen Beach, Florida | Club 420 Association | None published | Rental supplier, upcoming | [Event page](https://theclubspot.com/regatta/1Cyis2K2Fr) links to navomarine.com/reserve | None | Supported by documents |
+| 4 | Star World Championship 2026 | Nov 9 to 14, 2026, Coconut Grove, Florida | Coral Reef Yacht Club | None published | No source yet | None | None | Unconfirmed, not on the site |
+| 5 | Halloween Howler 2026 | Oct 24 to 25, 2026, Miami, Florida | Coconut Grove Sailing Club | 216 entries | Event partner | None. NAVO stated it on December 27, 2026 | [Vakaros report](https://www.vakaros.com/blogs/news/youth-sailing-is-changing-miami-just-proved-it), November 2, 2026 | Stated by NAVO |
 
 Notes:
 
@@ -31,7 +31,12 @@ Notes:
 - Row 1: the notice site refuses automated requests. Open the link in a browser.
 - Row 3: the class calls this a trial and will decide afterwards. Do not call it an adoption.
 - Row 5: 216 is the number Vakaros reported. It has not been checked against results.
+- Row 5: the [club regatta page](https://www.cgsc.org/halloween-howler-2026/) says RaceSense covered every fleet except Opti Green Fleet. Do not write "every boat".
 - No row supports "ran the races" or "operated RaceSense" yet.
+
+## Used by
+
+Coconut Grove Sailing Club, "Runs its racing on Vakaros." NAVO stated this on December 27, 2026. The [Vakaros report](https://www.vakaros.com/blogs/news/youth-sailing-is-changing-miami-just-proved-it) says the club "is already bringing RaceSense to more of their regattas". No public document says every race uses it, so do not write "all racing".
 
 ## Trace any claim in five minutes
 
@@ -49,4 +54,4 @@ Notes:
 3. Add or update its row here, and its results file in `scripts/verify-evidence.mjs` if it shows numbers.
 4. Run `npm test`.
 
-Class logos belong to their class associations. NAVO stated on December 27, 2026 that it may use the Snipe, Club 420 and Star logos, and asked for the Optimist logo. Get permission before adding another class.
+Class, event and club logos belong to their owners. NAVO stated on December 27, 2026 that it may use the Snipe, Club 420 and Star logos. NAVO also asked for the Howler Regatta logo and the club burgee, both taken from cgsc.org. Get permission before adding another.

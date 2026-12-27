@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ClassMark } from '@/components/ui/ClassMark'
+import { LogoMark } from '@/components/ui/LogoMark'
 import type { EvidenceEvent } from '@/lib/evidence/events'
 
 type EvidenceStripProps = {
@@ -29,8 +29,8 @@ export function EvidenceStrip({ events }: EvidenceStripProps) {
                 href={`/about#${event.id}`}
                 className="group flex flex-col items-center gap-1 rounded-lg text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marine-300"
               >
-                <span className="flex h-10 items-center justify-center">
-                  <ClassMark event={event} />
+                <span className="flex min-h-10 items-center justify-center md:h-16">
+                  <LogoMark logo={event.logo} />
                 </span>
                 <span className="text-sm text-white/85 underline-offset-4 group-hover:underline">
                   {event.name}

@@ -5,11 +5,11 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Button } from '@/components/ui/Button'
 
 const dataPoints = [
-  { label: 'High-Frequency GPS Telemetry', detail: '10Hz position + heading data' },
-  { label: 'Wind, Current & Tactical Overlays', detail: 'Real-time environmental integration' },
-  { label: 'Performance Benchmarking', detail: 'Fleet-relative speed indices' },
-  { label: 'Historical Comparison Engine', detail: 'Race-over-race delta analysis' },
-  { label: 'Live & Post-Event Data Pipelines', detail: 'Streaming and batch delivery' },
+  { label: 'GPS tracking', detail: 'Position and heading recorded 10 times per second' },
+  { label: 'Wind, current and tactical overlays', detail: 'Shown in real time' },
+  { label: 'Performance benchmarks', detail: 'Your speed compared with the fleet' },
+  { label: 'Race comparison', detail: 'What changed between one race and another' },
+  { label: 'Live and post-event data', detail: 'Streamed during the event or delivered after it' },
 ]
 
 export function DataCapabilities() {
@@ -19,7 +19,7 @@ export function DataCapabilities() {
         <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
           <div>
             <SectionHeader
-              heading="Advanced Data Infrastructure for Modern Racing."
+              heading="Race data during and after the event"
               centered={false}
             />
             <ul className="space-y-6">
@@ -37,14 +37,14 @@ export function DataCapabilities() {
                   </span>
                   <div>
                     <p className="font-medium text-white">{point.label}</p>
-                    <p className="mt-0.5 text-sm text-white/50">{point.detail}</p>
+                    <p className="mt-0.5 text-sm text-white/75">{point.detail}</p>
                   </div>
                 </motion.li>
               ))}
             </ul>
             <div className="mt-10">
               <Button variant="ghost" href="/contact">
-                Explore Data Capabilities
+                Ask about race data
               </Button>
             </div>
           </div>

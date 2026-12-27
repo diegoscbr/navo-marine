@@ -6,7 +6,7 @@ import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 
 export const metadata: Metadata = {
-  title: 'Booking Confirmed | NAVO Marine Technologies',
+  title: 'Booking confirmed | NAVO Marine Technologies',
 }
 
 export default async function CheckoutSuccessPage() {
@@ -27,25 +27,25 @@ export default async function CheckoutSuccessPage() {
             </svg>
           </div>
           <h1 className="font-heading text-2xl font-semibold text-white">
-            Booking Confirmed
+            Booking confirmed
           </h1>
           <p className="mt-3 text-sm text-white/60">
-            Your reservation is being processed. You&apos;ll receive a confirmation email shortly at{' '}
+            We are processing your reservation. We will send a confirmation email to{' '}
             <span className="text-white/80">{session.user.email}</span>.
           </p>
           <p className="mt-2 text-sm text-white/40">
-            Questions? Reach us at{' '}
+            Questions? Email{' '}
             <a href="mailto:info@navomarine.com" className="text-marine-400 hover:underline">
               info@navomarine.com
             </a>{' '}
-            or 619-288-9746.
+            or call 619-288-9746.
           </p>
           <div className="mt-8 flex flex-col gap-3">
             <Link href="/" className="glass-btn glass-btn-primary px-6 py-3 text-sm font-medium">
-              Back to Home
+              Back to home
             </Link>
             <Link href="/reserve" className="glass-btn glass-btn-ghost px-6 py-3 text-sm font-medium">
-              Make Another Booking
+              Make another booking
             </Link>
           </div>
         </div>

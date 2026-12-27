@@ -31,9 +31,9 @@ export function isValidDate(dateStr: string): boolean {
  * Human-readable date range label.
  * Examples:
  *   Same day:                "Mar 20, 2026"
- *   Same month + year:       "Mar 20–24, 2026"
- *   Same year, diff month:   "Mar 28 – Apr 2, 2026"
- *   Different years:         "Dec 30, 2025 – Jan 5, 2026"
+ *   Same month + year:       "Mar 20 to 24, 2026"
+ *   Same year, diff month:   "Mar 28 to Apr 2, 2026"
+ *   Different years:         "Dec 30, 2025 to Jan 5, 2026"
  * Parses as noon UTC to prevent off-by-one display in US timezones.
  */
 export function formatDateRange(startDate: string, endDate: string): string {
@@ -54,23 +54,23 @@ export function formatDateRange(startDate: string, endDate: string): string {
   const sameYear = start.getUTCFullYear() === end.getUTCFullYear()
 
   if (sameMonthAndYear) {
-    // "Mar 20–24, 2026"
+    // "Mar 20 to 24, 2026"
     const monthDayStart = start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
     const dayEnd = end.toLocaleDateString('en-US', { day: 'numeric' })
     const year = start.toLocaleDateString('en-US', { year: 'numeric' })
-    return `${monthDayStart}–${dayEnd}, ${year}`
+    return `${monthDayStart} to ${dayEnd}, ${year}`
   }
 
   if (sameYear) {
-    // "Mar 28 – Apr 2, 2026"
+    // "Mar 28 to Apr 2, 2026"
     const monthDayStart = start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
     const monthDayEnd = end.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
     const year = start.toLocaleDateString('en-US', { year: 'numeric' })
-    return `${monthDayStart} – ${monthDayEnd}, ${year}`
+    return `${monthDayStart} to ${monthDayEnd}, ${year}`
   }
 
-  // "Dec 30, 2025 – Jan 5, 2026"
+  // "Dec 30, 2025 to Jan 5, 2026"
   const full = (d: Date) =>
     d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-  return `${full(start)} – ${full(end)}`
+  return `${full(start)} to ${full(end)}`
 }

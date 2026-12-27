@@ -3,7 +3,12 @@
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/Button'
 
-export function Hero() {
+type HeroProps = {
+  /** Shown under the call to action, inside the first screen */
+  children?: React.ReactNode
+}
+
+export function Hero({ children }: HeroProps) {
   return (
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-b from-navy-800 to-navy-900">
 
@@ -36,7 +41,7 @@ export function Hero() {
       {/* Radial glow */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(30,110,255,0.12)_0%,transparent_70%)]" />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 pb-8 pt-24 text-center">
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -60,6 +65,8 @@ export function Hero() {
             Explore Our Capabilities
           </Button>
         </motion.div>
+
+        {children && <div className="mt-10">{children}</div>}
       </div>
     </section>
   )

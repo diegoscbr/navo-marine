@@ -111,7 +111,7 @@ const PRODUCT_DISPLAY: Record<string, ProductDisplay> = {
       'Expenses invoiced separately after the event',
     ],
     image: '/race-management-official.jpg',
-    imageAlt: 'NAVO race management team coordinating a regatta on the water',
+    imageAlt: 'J/70 fleet sailing downwind at the 2024 J/70 World Championship',
     primaryHref: '/packages',
     primaryLabel: 'Request a quote',
     secondaryHref: '/contact',

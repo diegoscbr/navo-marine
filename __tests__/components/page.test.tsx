@@ -13,6 +13,13 @@ describe('Home page', () => {
     expect(screen.getByRole('heading', { name: /technology that moves/i })).toBeInTheDocument()
   })
 
+  it('shows event evidence inside the first section, before other sections', () => {
+    render(<Page />)
+    const evidence = screen.getByRole('link', { name: /snipe world championship 2026/i })
+    const headline = screen.getByRole('heading', { name: /technology that moves/i })
+    expect(evidence.closest('section')).toBe(headline.closest('section'))
+  })
+
   it('renders VakarosSection heading', () => {
     render(<Page />)
     expect(screen.getByRole('heading', { name: /official vakaros/i })).toBeInTheDocument()

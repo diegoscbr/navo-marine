@@ -15,10 +15,11 @@ describe('EvidenceStrip', () => {
     }
   })
 
-  it('shows the three regattas with class logos and the partner label', () => {
+  it('shows three regattas with class logos under one heading', () => {
     render(<EvidenceStrip events={events} />)
     expect(screen.getAllByRole('listitem')).toHaveLength(3)
-    expect(screen.getAllByText('Event partner')).toHaveLength(3)
+    expect(screen.getAllByText('Event partner')).toHaveLength(1)
+    expect(screen.getByRole('heading', { name: 'Event partner' })).toBeInTheDocument()
     for (const name of ['Snipe class', 'Club 420 class', 'Optimist class']) {
       expect(screen.getByRole('img', { name })).toBeInTheDocument()
     }

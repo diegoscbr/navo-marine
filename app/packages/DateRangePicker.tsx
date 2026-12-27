@@ -43,7 +43,7 @@ export function DateRangePicker({ product, onNext, onBack }: Props) {
       (new Date(startDate + 'T12:00:00Z').getTime() - Date.now()) / (1000 * 60 * 60 * 24),
     )
     if (daysUntil < product.min_advance_booking_days) {
-      advanceError = `${product.name} requires ${product.min_advance_booking_days} days advance booking. Please choose a start date at least ${product.min_advance_booking_days} days from today.`
+      advanceError = `${product.name} needs ${product.min_advance_booking_days} days of advance booking. Choose a start date at least ${product.min_advance_booking_days} days from today.`
     }
   }
 
@@ -106,7 +106,7 @@ export function DateRangePicker({ product, onNext, onBack }: Props) {
 
   return (
     <div className="flex flex-col items-center gap-6">
-      <h2 className="font-heading text-2xl font-semibold text-white">Select Dates</h2>
+      <h2 className="font-heading text-2xl font-semibold text-white">Select dates</h2>
       <p className="text-white/60 text-sm">{product.name}</p>
 
       <div className="rounded-xl border border-white/10 bg-white/5 p-4">
@@ -151,7 +151,7 @@ export function DateRangePicker({ product, onNext, onBack }: Props) {
         <p className="text-sm text-green-400">✓ Available for selected dates</p>
       )}
       {availability === 'unavailable' && (
-        <p className="text-sm text-red-400">✗ Not available for selected dates. Please choose different dates.</p>
+        <p className="text-sm text-red-400">✗ Not available for selected dates. Choose different dates.</p>
       )}
 
       {advanceError && (

@@ -231,7 +231,7 @@ describe('loadOrderSummary — purchase', () => {
     })
     expect(summary!.contextLabel).toBe('Purchase')
     expect(summary!.totalCents).toBe((99500 + 9900) * 2)
-    expect(summary!.lineItems.some((li) => li.label.includes('Qty 2'))).toBe(true)
+    expect(summary!.lineItems.some((li) => li.label.includes('quantity 2'))).toBe(true)
     expect(summary!.lineItems.some((li) => li.label.includes('Vakaros Care'))).toBe(true)
   })
 

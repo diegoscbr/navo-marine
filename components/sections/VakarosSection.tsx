@@ -7,11 +7,11 @@ import { Button } from '@/components/ui/Button'
 import { UnderwaterCaustics } from '@/components/backgrounds/UnderwaterCaustics'
 
 const services = [
-  'Certified Integration',
-  'Calibration Services',
-  'Deployment Strategy',
-  'Team Training',
-  'System Optimization',
+  'Atlas 2 integration',
+  'Calibration',
+  'Deployment planning',
+  'Team training',
+  'System tuning',
 ]
 
 export function VakarosSection() {
@@ -30,7 +30,7 @@ export function VakarosSection() {
           >
             <Image
               src="/vakaros_spec_transparent.png"
-              alt="Vakaros Atlas 2 specification"
+              alt="Vakaros Atlas 2 specifications"
               fill
               className="object-contain p-4"
               sizes="(min-width: 1024px) 50vw, 100vw"
@@ -40,7 +40,7 @@ export function VakarosSection() {
           {/* Content */}
           <div>
             <SectionHeader
-              heading="Official Vakaros Atlas 2 Partner"
+              heading="Official Vakaros partner"
               centered
             />
             <ul className="mx-auto grid max-w-xl grid-cols-2 gap-4">
@@ -59,7 +59,7 @@ export function VakarosSection() {
               ))}
             </ul>
             <div className="mt-10 flex justify-center">
-              <Button variant="primary" href="/reserve">Reserve Units</Button>
+              <Button variant="primary" href="/reserve">Reserve units</Button>
             </div>
           </div>
         </div>

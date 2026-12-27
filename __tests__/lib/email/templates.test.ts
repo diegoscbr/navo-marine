@@ -78,7 +78,7 @@ describe('paymentRequest', () => {
 
   it('contains a Complete Your Payment CTA link', () => {
     const { html } = paymentRequest(paymentBase)
-    expect(html).toContain('Complete Your Payment')
+    expect(html).toContain('Complete your payment')
     expect(html).toContain('href="https://checkout.stripe.com/c/pay_test123"')
   })
 

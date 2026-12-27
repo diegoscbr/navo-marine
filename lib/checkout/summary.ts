@@ -73,7 +73,7 @@ async function buildRentalEventSummary(
     : row.rental_price_cents
   const lineItems: LineItem[] = [
     { label: row.products.name },
-    { label: `${event.name} · ${event.start_date} → ${event.end_date}` },
+    { label: `${event.name} · ${event.start_date} to ${event.end_date}` },
     { label: `Sail #${selection.sail_number}` },
   ]
   if (selection.extra_days && selection.extra_days > 0) {
@@ -97,7 +97,7 @@ async function buildRentalCustomSummary(
   const totalCents = row.rental_price_per_day_cents != null
     ? row.rental_price_per_day_cents * (days + (selection.extra_days ?? 0))
     : row.rental_price_cents
-  const windowLabel = window.label ?? `${window.start_date} → ${window.end_date}`
+  const windowLabel = window.label ?? `${window.start_date} to ${window.end_date}`
   const lineItems: LineItem[] = [
     { label: row.products.name },
     { label: windowLabel },
@@ -127,7 +127,7 @@ async function buildRegattaPackageSummary(
     callbackUrlPathLabel: 'package selection',
     lineItems: [
       { label: product.name },
-      { label: `${selection.start_date} → ${selection.end_date}` },
+      { label: `${selection.start_date} to ${selection.end_date}` },
       { label: `${days} day(s)` },
     ],
     totalCents,
@@ -142,7 +142,7 @@ function buildPurchaseSummary(
   const warranty = product.addOns.find((a) => a.slug === 'vakaros-care-warranty')
   const warrantyPerUnit = selection.warranty_selected && warranty ? warranty.priceCents : 0
   const totalCents = (product.pricing.amountCents + warrantyPerUnit) * selection.quantity
-  const lineItems: LineItem[] = [{ label: `${product.name} — Qty ${selection.quantity}` }]
+  const lineItems: LineItem[] = [{ label: `${product.name}, quantity ${selection.quantity}` }]
   if (selection.warranty_selected && warranty) {
     lineItems.push({ label: warranty.name })
   }

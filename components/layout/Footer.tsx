@@ -9,7 +9,7 @@ export function Footer() {
             NAVO Marine Technologies
           </p>
           <p className="text-sm text-white/40">
-            Technology That Moves Sailing Forward.
+            Technology that moves sailing forward.
           </p>
           <p className="text-xs text-white/30">
             © {year} NAVO Marine Technologies. All rights reserved.

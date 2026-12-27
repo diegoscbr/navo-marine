@@ -6,7 +6,7 @@ import { UnderwaterCaustics } from '@/components/backgrounds/UnderwaterCaustics'
 
 export const metadata: Metadata = {
   title: 'Contact | NAVO Marine Technologies',
-  description: 'Get in touch with NAVO Marine Technologies for partnership inquiries.',
+  description: 'Contact NAVO Marine about Atlas 2 orders, race management and partnerships.',
 }
 
 export default function ContactPage() {

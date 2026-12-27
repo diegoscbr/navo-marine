@@ -73,7 +73,7 @@ export function PackageReviewStep({ product, startDate, endDate, onBack }: Props
   return (
     <div className="w-full max-w-lg mx-auto">
       <h2 className="font-heading text-2xl font-semibold text-white mb-6 text-center">
-        Review & Confirm
+        Review and confirm
       </h2>
 
       <div className="rounded-xl border border-white/10 bg-white/5 p-6 space-y-4">
@@ -95,16 +95,15 @@ export function PackageReviewStep({ product, startDate, endDate, onBack }: Props
 
         {isHold && (
           <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-300">
-            <strong>Payment Hold Notice:</strong> This booking places an authorization hold on your card.
-            Additional expenses incurred during the event will be invoiced separately after completion.
-            The hold will be captured upon event completion.
+            <strong>Payment hold.</strong> We place an authorization hold on your card when you book and
+            charge it after the event. We invoice any extra expenses separately.
           </div>
         )}
       </div>
 
       <div className="mt-6">
         <label className="block">
-          <span className="text-xs text-white/40 uppercase tracking-wider mb-2 block">Confirmation Email</span>
+          <span className="text-xs text-white/40 uppercase tracking-wider mb-2 block">Confirmation email</span>
           <input
             type="email"
             value={emailValue}
@@ -112,7 +111,7 @@ export function PackageReviewStep({ product, startDate, endDate, onBack }: Props
             placeholder="email@example.com"
             className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/30 text-sm"
           />
-          <p className="mt-1 text-xs text-white/30">Booking confirmation will be sent here</p>
+          <p className="mt-1 text-xs text-white/30">We send your booking confirmation here</p>
         </label>
       </div>
 
@@ -122,7 +121,7 @@ export function PackageReviewStep({ product, startDate, endDate, onBack }: Props
 
       {status === 'unauthenticated' && (
         <p className="mb-2 text-center text-xs text-white/40">
-          You&rsquo;ll sign in with Google to complete.
+          You&apos;ll sign in with Google to complete.
         </p>
       )}
       {status === 'authenticated' && session?.user && (

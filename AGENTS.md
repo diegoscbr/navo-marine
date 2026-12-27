@@ -44,3 +44,22 @@ Use npm scripts from `package.json`:
   - linked issue/task (if available),
   - test evidence (`npm run lint`, `npm test`),
   - screenshots/video for UI-impacting changes.
+
+## Issue Tracking with Beads
+This repo uses [Beads](https://beads.gascity.com/) (`bd`) to track work. Set it up once on each machine:
+
+```bash
+npm install -g @beads/bd   # tested with 1.4.2
+bd bootstrap               # creates the local database, or downloads existing issues
+bd setup claude            # optional: loads Beads context into Claude Code
+```
+
+Daily commands:
+- `bd ready`: list work with no open blockers.
+- `bd create "Title" -t task -p 2 --description "Details"`: add an issue.
+- `bd update <id> --claim` and `bd close <id>`: start and finish an issue.
+- `bd dolt pull` and `bd dolt push`: sync issues with GitHub.
+
+**This repo is public, so `bd dolt push` makes every issue public.** Never put customer details, credentials or private messages in an issue. Agents must ask before they run `bd dolt push`.
+
+Beads sends anonymous usage metrics by default. Run `bd metrics off` to stop them.

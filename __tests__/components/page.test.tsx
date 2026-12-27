@@ -13,6 +13,16 @@ describe('Home page', () => {
     expect(screen.getByRole('heading', { name: /technology that moves/i })).toBeInTheDocument()
   })
 
+  it('shows the event band between the hero and the partner strip', () => {
+    render(<Page />)
+    const headline = screen.getByRole('heading', { name: /technology that moves/i })
+    const evidence = screen.getByRole('link', { name: /snipe world championship 2026/i })
+    const partners = screen.getByText('Official brand partner')
+    const after = Node.DOCUMENT_POSITION_FOLLOWING
+    expect(headline.compareDocumentPosition(evidence) & after).toBeTruthy()
+    expect(evidence.compareDocumentPosition(partners) & after).toBeTruthy()
+  })
+
   it('renders VakarosSection heading', () => {
     render(<Page />)
     expect(screen.getByRole('heading', { name: /official vakaros/i })).toBeInTheDocument()
@@ -20,7 +30,7 @@ describe('Home page', () => {
 
   it('does NOT render CoreCapabilities section', () => {
     render(<Page />)
-    expect(screen.queryByRole('heading', { name: /built for high-performance/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /what navo does/i })).not.toBeInTheDocument()
   })
 
   it('does NOT render RaceManagement section', () => {

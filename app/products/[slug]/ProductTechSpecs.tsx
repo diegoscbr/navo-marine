@@ -22,7 +22,7 @@ export function ProductTechSpecs({ specGroups }: ProductTechSpecsProps) {
           transition={{ duration: 0.5 }}
           className="font-heading text-3xl font-semibold text-white sm:text-4xl"
         >
-          Tech Specs
+          Tech specs
         </motion.h2>
 
         <div className="mt-8 space-y-5">

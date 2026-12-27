@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "navo",
+  "project_id": "3a3007d5-742b-41d8-8a17-78266bd5bbb8"
+}

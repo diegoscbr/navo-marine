@@ -46,4 +46,4 @@ Notes:
 3. Add or update its row here, and its results file in `scripts/verify-evidence.mjs` if it shows numbers.
 4. Run `npm test`.
 
-Class logos belong to their class associations. Get written permission before publishing one.
+Class logos belong to their class associations. NAVO stated on December 27, 2026 that it may use the Snipe, Club 420 and Star logos. Get permission before adding another class.

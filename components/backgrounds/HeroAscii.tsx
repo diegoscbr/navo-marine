@@ -5,20 +5,20 @@ import { useEffect, useState } from 'react'
 
 const GradientASCII = dynamic(() => import('./GradientASCII'), { ssr: false })
 
-const COLORS = ['#0B1F2A', '#0F2C3F', '#1E6EFF', '#7AADFF']
-
 /**
- * Loads after the page has painted and gone idle. Phones get one still frame.
- * Larger screens play for five seconds, then react only to the cursor.
+ * React Bits "Atmosphere" preset, which is the component's defaults.
+ * Loads after the page has painted and gone idle. Runs until the visitor pauses it.
+ * Phones draw at normal resolution to save battery.
  */
 export function HeroAscii() {
-  const [font, setFont] = useState<string | null>(null)
+  const [ready, setReady] = useState(false)
   const [phone, setPhone] = useState(false)
+  const [paused, setPaused] = useState(false)
 
   useEffect(() => {
     const start = () => {
-      setPhone(window.matchMedia('(max-width: 767px), (pointer: coarse)').matches)
-      setFont(getComputedStyle(document.documentElement).getPropertyValue('--font-sansation'))
+      setPhone(window.innerWidth < 768)
+      setReady(true)
     }
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(start, { timeout: 3000 })
@@ -28,28 +28,21 @@ export function HeroAscii() {
     return () => clearTimeout(id)
   }, [])
 
-  if (font === null) return null
+  if (!ready) return null
 
   return (
-    <div className="absolute inset-0">
-      <GradientASCII
-        colors={COLORS}
-        shape="rise"
-        scale={0.85}
-        fontFamily={font || 'sans-serif'}
-        dpr={1}
-        cellSize={18}
-        glow={0}
-        grain={0}
-        glyphOpacity={1}
-        gradientOpacity={0.5}
-        speed={0.5}
-        still={phone}
-        playSeconds={5}
-        maxFps={24}
-        clickEffect="none"
-        intro={false}
-      />
-    </div>
+    <>
+      {/* Raised on phones, so the light ends above the headline */}
+      <div className="absolute inset-x-0 -top-28 bottom-28 md:inset-0">
+        <GradientASCII paused={paused} maxFps={30} dpr={phone ? 1 : undefined} />
+      </div>
+      <button
+        type="button"
+        onClick={() => setPaused((value) => !value)}
+        className="absolute bottom-2 right-2 z-20 min-h-11 rounded-lg px-3 text-xs text-white/85 hover:text-white focus-visible:outline-2 focus-visible:outline-marine-300 motion-reduce:hidden"
+      >
+        {paused ? 'Play background' : 'Pause background'}
+      </button>
+    </>
   )
 }

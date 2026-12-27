@@ -18,15 +18,8 @@ describe('Hero', () => {
     expect(screen.getByRole('link', { name: 'Rent an Atlas 2' })).toHaveAttribute('href', '/reserve')
   })
 
-  it('credits the race photo and does not present it as a NAVO event', () => {
-    render(<Hero />)
-    expect(
-      screen.getByText('J/70 World Championship 2024. Photo: Hannah Lee Noll.'),
-    ).toBeInTheDocument()
-  })
-
-  it('does not load the old video', () => {
+  it('loads no photo or video, so the text can paint first', () => {
     const { container } = render(<Hero />)
-    expect(container.querySelector('video')).toBeNull()
+    expect(container.querySelector('img, video')).toBeNull()
   })
 })

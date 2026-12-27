@@ -80,17 +80,11 @@ describe('Navbar', () => {
     expect(screen.queryByRole('link', { name: /race management/i })).not.toBeInTheDocument()
   })
 
-  it('updates header styling after scrolling', () => {
+  it('stays solid, so the links are readable over the hero light', () => {
     const { container } = render(<Navbar />)
-    const header = container.querySelector('header')
-
-    expect(header).toHaveClass('bg-transparent')
-
-    Object.defineProperty(window, 'scrollY', { value: 24, writable: true, configurable: true })
-    fireEvent.scroll(window)
-
-    expect(header).toHaveClass('bg-navy-900/95', 'backdrop-blur-md', 'shadow-lg')
+    expect(container.querySelector('header')).toHaveClass('bg-navy-900')
   })
+
 })
 
 describe('Navbar — unauthenticated', () => {

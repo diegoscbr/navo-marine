@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* Only the ten characters the hero background draws. Geist Mono, SIL Open Font License 1.1. */
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist-mono-ascii-300.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
 @theme {
   --color-navy-900: #0B1F2A;
   --color-navy-800: #0F2C3F;

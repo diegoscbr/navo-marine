@@ -1,5 +1,5 @@
 // React Bits GradientASCII, https://reactbits.dev/backgrounds/gradient-ascii
-// NAVO changes: still, playSeconds and maxFps, and a freeze on slow machines.
+// NAVO changes: a paused prop, a maxFps prop, and a freeze on machines that stay below 12 frames per second.
 // Copyright (c) 2026 David Haz. MIT + Commons Clause: use in this site, do not resell the component.
 'use client';
 
@@ -33,10 +33,8 @@ export interface GradientASCIIProps extends Omit<HTMLAttributes<HTMLDivElement>,
   lightMode?: boolean;
   fontFamily?: string;
   dpr?: number;
-  /** Draw one frame and stop */
-  still?: boolean;
-  /** Stop moving after this many seconds. The cursor still scrambles characters. */
-  playSeconds?: number;
+  /** Hold the current frame. The cursor still scrambles characters. */
+  paused?: boolean;
   maxFps?: number;
   style?: CSSProperties;
 }
@@ -521,8 +519,7 @@ const GradientASCII = ({
   lightMode = false,
   fontFamily = DEFAULT_FONT,
   dpr,
-  still = false,
-  playSeconds = Infinity,
+  paused = false,
   maxFps = 60,
   className = '',
   style,
@@ -557,7 +554,8 @@ const GradientASCII = ({
     fontFamily: fontFamily || DEFAULT_FONT,
     dpr
   };
-  const playbackRef = useRef({ still, playSeconds, maxFps });
+  const playbackRef = useRef({ paused, maxFps });
+  playbackRef.current = { paused, maxFps };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
 
@@ -608,11 +606,9 @@ const GradientASCII = ({
       return rgb;
     };
 
-    const playback = playbackRef.current;
-    const reduce =
-      playback.still || (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
-    let played = 0;
-    let frames = 0;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    let slowTime = 0;
+    let tooSlow = false;
     const view = { width: 1, height: 1, ratio: 1 };
     const ramp = new Float32Array(MAX_COLORS * 3);
     const clickData = new Float32Array(MAX_CLICKS * 4);
@@ -839,7 +835,7 @@ const GradientASCII = ({
         }
         ready = true;
       }
-      if (last && now - last < 1000 / playback.maxFps - 2) {
+      if (last && now - last < 1000 / playbackRef.current.maxFps - 2) {
         raf = requestAnimationFrame(frame);
         return;
       }
@@ -847,10 +843,10 @@ const GradientASCII = ({
       const gap = last ? now - last : 0;
       const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60;
       last = now;
-      // Wall clock time, so a slow machine still stops on time. Freeze after ten slow frames.
-      played += gap / 1000;
-      if (++frames === 10 && played / 10 > 0.06) played = Infinity;
-      const moving = !reduce && played < playback.playSeconds;
+      // Freeze only after three seconds in a row below 12 frames per second.
+      slowTime = gap > 83 ? slowTime + gap : gap ? 0 : slowTime;
+      if (slowTime > 3000) tooSlow = true;
+      const moving = !reduce && !tooSlow && !playbackRef.current.paused;
       if (moving) {
         time += dt * s.speed * 0.5;
         glyphTime += dt * Math.max(s.speed, 0.15);

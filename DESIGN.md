@@ -157,7 +157,7 @@ Base unit: **8px**
 - Respect `prefers-reduced-motion` — all animations must have a reduced-motion fallback.
 - Never use `transition: all`.
 
-- One exception, proposed: the hero may use one animated canvas (`HeroAscii`). It loads after the page is idle, pauses off screen, stays still under reduced motion, and leaves the navy gradient if WebGL2 is missing.
+- One exception: the hero uses an animated canvas (`HeroAscii`). It loads after the page is idle, has a pause button, stops off screen, stays still under reduced motion, and leaves plain navy if WebGL2 is missing.
 - Animations inside content start only when the visitor presses a button.
 
 ---
@@ -187,6 +187,7 @@ These are design choices that immediately signal "AI-generated template":
 | 2026-03-16 | H3 set at 28px (was 18px in practice) | Close the gap between H2 (48px) and H4-level labels (18px) |
 | 2026-03-16 | All pages must include standard `<Navbar>` | Reserve page was missing nav — breaks spatial continuity |
 | 2026-03-16 | Nav links minimum `padding: 12px 16px` | Touch targets were 16px; 44px minimum required for mobile |
-| 2026-12-27 | Proposed: animated ASCII hero in place of the video | Body text contrast at the brightest frame: 3.7 over the video, 11.3 over ASCII. Characters use Sansation, so the font rule holds |
+| 2026-12-27 | Hero uses the React Bits "Atmosphere" preset with its own colors | NAVO chose it. Text sits in the dark curve. Lowest contrast measured: 5.7 heading, 11.6 body at 1440px |
+| 2026-12-27 | Geist Mono allowed inside the hero canvas only | It is part of the preset. The site ships just the ten characters it draws (2 KB). All other text stays Sansation or Raleway |
 | 2026-12-27 | Proposed: button text 16px (was 14px) | Matches the 16px minimum for body text |
 | 2026-12-27 | Proposed: primary button fill `#1862EA` (was `#1E6EFF`) | White text on the old blue is 4.4:1, below the 4.5:1 minimum. The new fill is above it. Logos and accents keep `#1E6EFF` |

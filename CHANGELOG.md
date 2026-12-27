@@ -6,6 +6,7 @@ All notable changes to navo-marine are documented here.
 
 ### Added
 - Beads (`bd`) issue tracking. Setup steps are in `AGENTS.md`.
+- Git hooks in `.githooks/` sync Beads issues on `git pull` and `git push`. Turn them on with `git config core.hooksPath .githooks`.
 - "Used by" band on the landing page and `/about` with Coconut Grove Sailing Club.
 - **Event evidence on the landing page**: a band under the hero, styled like the partner strip, lists three partner events with logos. Each item links to its sources.
 - **About page** at `/about`, linked from the navbar: event cards with NAVO's exact role, sourced numbers and links to the organizer documents.

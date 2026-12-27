@@ -13,6 +13,10 @@ const trustSignals = [
   {
     label: 'Premier partner',
     name: 'UR SAILING',
+    logoSrc: '/partners/ur-sailing-white.png',
+    logoWidth: 850,
+    logoHeight: 229,
+    logoClassName: 'h-8 w-auto object-contain',
     logoWrapperClassName: 'h-10',
   },
 ]

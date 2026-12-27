@@ -37,6 +37,8 @@ export type EvidenceLogo = {
   height: number
   /** Dark artwork that needs a white background to stay readable */
   onWhite?: boolean
+  /** Detailed artwork that needs more height to read */
+  tall?: boolean
 }
 
 export type EvidenceEvent = {
@@ -136,6 +138,7 @@ export const EVIDENCE_EVENTS: EvidenceEvent[] = [
       width: 400,
       height: 390,
       onWhite: true,
+      tall: true,
     },
     dates: 'October 24 to 25, 2026',
     endDate: '2026-10-25',
@@ -171,9 +174,9 @@ export const USED_BY = [
     logo: {
       src: '/clubs/cgsc.png',
       alt: 'Coconut Grove Sailing Club burgee',
-      width: 598,
-      height: 420,
-      onWhite: true,
+      width: 622,
+      height: 417,
+      tall: true,
     } satisfies EvidenceLogo,
     source: {
       label: 'Read the Vakaros report',

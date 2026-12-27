@@ -9,7 +9,7 @@ export function LogoMark({ logo }: { logo: EvidenceLogo }) {
       alt={logo.alt}
       width={logo.width}
       height={logo.height}
-      className={logo.onWhite ? 'h-14 w-auto object-contain' : 'h-8 w-auto max-w-20 object-contain'}
+      className={logo.tall ? 'h-14 w-auto object-contain' : 'h-8 w-auto max-w-20 object-contain'}
       unoptimized={logo.src.endsWith('.svg')}
     />
   )

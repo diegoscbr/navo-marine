@@ -65,3 +65,9 @@ brandGuides/
 
 # Supabase CLI scratch state (version checks, linked project ref)
 supabase/.temp/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*

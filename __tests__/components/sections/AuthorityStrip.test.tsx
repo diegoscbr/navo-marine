@@ -11,7 +11,7 @@ describe('AuthorityStrip', () => {
   it('renders UR SAILING partnership credential', () => {
     render(<AuthorityStrip />)
     expect(screen.getByText('Premier partner')).toBeInTheDocument()
-    expect(screen.getByText('UR SAILING')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'UR SAILING' })).toBeInTheDocument()
     expect(screen.queryByRole('img', { name: /cyclops/i })).not.toBeInTheDocument()
   })
 

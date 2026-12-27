@@ -5,6 +5,7 @@ All notable changes to navo-marine are documented here.
 ## [Unreleased]
 
 ### Added
+- Beads (`bd`) issue tracking. Setup steps are in `AGENTS.md`.
 - "Used by" band on the landing page and `/about` with Coconut Grove Sailing Club.
 - **Event evidence on the landing page**: a band under the hero, styled like the partner strip, lists three partner events with logos. Each item links to its sources.
 - **About page** at `/about`, linked from the navbar: event cards with NAVO's exact role, sourced numbers and links to the organizer documents.
@@ -15,20 +16,16 @@ All notable changes to navo-marine are documented here.
 - Removed SailViewer from the partner strip.
 - Atlas 2 accuracy now matches the Vakaros figure, 25 centimeters with RaceSense.
 - Rewrote site and booking email copy in plain language, with one name for each service.
-- The Premier Partner slot showed the Cyclops Marine logo. It now names UR SAILING.
+- The Premier Partner slot showed the Cyclops Marine logo. It now shows the UR Sailing logo.
 - Products page photo description named the NAVO team. The photo shows the 2024 J/70 World Championship fleet.
 
 ## [1.0.2.0] - 2026-07-22
 
 ### Fixed
-- Removed SailViewer from the partner strip.
-- Atlas 2 accuracy now matches the Vakaros figure, 25 centimeters with RaceSense.
-- Rewrote site and booking email copy in plain language, with one name for each service.
 - **International customers can now pay for rentals and purchases**: all checkout flows (rental event, rental custom dates, product purchase, admin invoices) now accept a shipping address from any country Stripe supports (237 countries, was US-only). European and South American customers were previously unable to complete payment at all. The address stays on the form so each rental request can be reviewed for shipping viability. Verified against Stripe test mode.
 - **Admin Send Invoice no longer emails an unusable payment link** when the checkout session can't be attached to the reservation — it now reports the failure instead of silently sending a link that couldn't be fulfilled.
 
 ### Added
-- "Used by" band on the landing page and `/about` with Coconut Grove Sailing Club.
 - **Event attribution on admin reservations**: rental-event reservations now show the event name + location under the product on `/admin/reservations`, and the Send Invoice action uses `<Product> — <Event>` as the Stripe line-item description so customers can identify the event on their invoice.
 - **Event-date snapshot on reservation insert**: `handleRentalEvent` now writes `start_date` and `end_date` from the parent event onto the reservation row at checkout time, so event rentals (including the zero-dollar direct-success path) carry their own dates instead of relying on the join.
 - **Date fallback on the admin reservations table**: when a reservation row's own dates are null, the table falls back to the joined `rental_events` dates so legacy/zero-dollar registrations no longer render `—`.
@@ -42,7 +39,6 @@ All notable changes to navo-marine are documented here.
 ## [1.0.1.0] - 2026-03-23
 
 ### Added
-- "Used by" band on the landing page and `/about` with Coconut Grove Sailing Club.
 - **Purchase checkout**: Buy Now flow on `/products/atlas-2` — quantity stepper, optional Vakaros Care warranty add-on, confirmation email pre-fill, redirects to Stripe Checkout with `shipping_address_collection` (US only)
 - **Multi-unit assignment for package reservations**: Admin reservations page now shows N atlas2 dropdowns (matching `atlas2_units_required`) + optional tablet dropdown for `regatta_package` type; atomic `assign_reservation_units()` RPC prevents partial write failures
 - **`handlePurchase` handler**: Server-side pricing from storefront products, Stripe session creation, reservation insert with `quantity`, fire-and-forget pending email
@@ -58,7 +54,6 @@ All notable changes to navo-marine are documented here.
 ## [1.0.0.0] - 2026-03-22
 
 ### Added
-- "Used by" band on the landing page and `/about` with Coconut Grove Sailing Club.
 - Initial production release: rental event + rental custom + regatta package checkout flows
 - Admin reservations, fleet, events, products management
 - Google OAuth sign-in with post-login redirect (admin → `/admin`, user → `/`)

@@ -1,14 +1,14 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import type { RentalEvent, DateWindow } from '@/lib/db/events'
 import { daysBetween } from '@/lib/utils/dates'
 import {
   buildLoginUrl,
   type RentalEventSelection,
-  type RentalCustomSelection,
 } from '@/lib/checkout/state-codec'
 import { useRehydrateSelection } from '@/lib/checkout/use-rehydrate-selection'
 
@@ -20,16 +20,20 @@ type Props = {
 
 const DEFAULT_PRICE_PER_DAY_CENTS = 3500
 
-export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
+export function ReserveBookingUI({ events, defaultProductId }: Props) {
   const { data: session, status } = useSession()
   const [activeTab, setActiveTab] = useState<'event' | 'custom'>('event')
+  const needsCode = process.env.NEXT_PUBLIC_GUEST_MODE === 'verified' && status !== 'authenticated'
+  const [email, setEmail] = useState('')
+  const [code, setCode] = useState('')
+  const [codeSent, setCodeSent] = useState(false)
+  const [verified, setVerified] = useState(false)
   const [selectedEventId, setSelectedEventId] = useState('')
   const [sailNumber, setSailNumber] = useState('')
-  const [confirmationEmail, setConfirmationEmail] = useState('')
+  const cancelled = useSearchParams().get('checkout') === 'cancelled'
   const [extraDays, setExtraDays] = useState(0)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [selectedWindowId, setSelectedWindowId] = useState('')
 
   useRehydrateSelection((selection) => {
     if (selection.reservation_type === 'rental_event') {
@@ -41,30 +45,16 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
     }
     if (selection.reservation_type === 'rental_custom') {
       setActiveTab('custom')
-      setSelectedWindowId(selection.date_window_id)
       setSailNumber(selection.sail_number)
       if (selection.extra_days !== undefined) setExtraDays(selection.extra_days)
     }
   })
-
-  // Pre-fill confirmation email from session on first render
-  const emailValue = confirmationEmail !== '' ? confirmationEmail : (session?.user?.email ?? '')
 
   const selectedEvent = events.find((e) => e.id === selectedEventId)
   const eventProduct = selectedEvent?.rental_event_products?.find(
     (product) => product.product_id === defaultProductId,
   ) ?? selectedEvent?.rental_event_products?.[0]
   const selectedProductId = eventProduct?.product_id ?? defaultProductId
-
-  // Mirror the event-tab's product_id resolution for the custom-date tab.
-  // A date_window can offer multiple products via date_window_allocations;
-  // prefer the default product (Atlas 2), fall back to the first allocation.
-  const selectedWindow = windows.find((w) => w.id === selectedWindowId)
-  const windowAllocation =
-    selectedWindow?.date_window_allocations?.find(
-      (a) => a.product_id === defaultProductId,
-    ) ?? selectedWindow?.date_window_allocations?.[0]
-  const selectedCustomProductId = windowAllocation?.product_id ?? defaultProductId
 
   const pricePerDay =
     eventProduct?.rental_price_per_day_cents ??
@@ -80,12 +70,40 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
     setExtraDays(Math.min(14, Math.max(0, value)))
   }
 
-  async function handleSubmit() {
-    // Anonymous visitor: redirect to /login carrying selection state.
-    // status === 'loading' = session still resolving; do nothing (rare; user clicks again on hydration).
-    if (status === 'loading') return
-    if (status === 'unauthenticated') {
-      if (activeTab === 'event') {
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault()
+    // EXPERIMENT ONLY (option B)
+    if (needsCode && !verified) {
+      const res = await fetch('/api/checkout/verify-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(codeSent ? { email, code } : { email }),
+      })
+      const data = await res.json()
+      if (!res.ok) return setError(data.error)
+      setError(null)
+      if (!codeSent) return setCodeSent(true)
+      setVerified(true)
+    }
+
+    setError(null)
+    setLoading(true)
+    try {
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          reservation_type: 'rental_event',
+          product_id: selectedProductId,
+          event_id: selectedEventId,
+          sail_number: sailNumber,
+          extra_days: extraDays,
+        }),
+      })
+      const data = await res.json()
+
+      // Only a $0 event still needs an account. Keep their answers through sign-in.
+      if (res.status === 401) {
         const selection: RentalEventSelection = {
           reservation_type: 'rental_event',
           product_id: selectedProductId,
@@ -96,73 +114,46 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
         window.location.href = buildLoginUrl('/reserve', selection)
         return
       }
-      // custom-date tab
-      const selection: RentalCustomSelection = {
-        reservation_type: 'rental_custom',
-        product_id: selectedCustomProductId,
-        date_window_id: selectedWindowId,
-        sail_number: sailNumber.trim(),
-        ...(extraDays > 0 ? { extra_days: extraDays } : {}),
-      }
-      window.location.href = buildLoginUrl('/reserve', selection)
-      return
-    }
-
-    setError(null)
-    setLoading(true)
-    try {
-      const body = {
-        reservation_type: 'rental_event' as const,
-        product_id: selectedProductId,
-        event_id: selectedEventId,
-        sail_number: sailNumber,
-        extra_days: extraDays,
-        confirmation_email: emailValue.trim() || undefined,
-      }
-
-      const res = await fetch('/api/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      })
-
-      const data = await res.json()
-
       if (!res.ok) {
         setError(data.error ?? 'Something went wrong')
+        setLoading(false)
         return
       }
 
+      // Stay in the loading state while the browser leaves, so a second click does nothing.
       window.location.href = data.url
     } catch {
       setError('Network error. Please try again.')
-    } finally {
       setLoading(false)
     }
   }
 
-  const canSubmit = sailNumber.trim().length > 0 && !!selectedEventId && !!eventProduct
+  const unavailable = !!selectedEventId && !eventProduct
 
   return (
     <div className="w-full max-w-2xl">
       {/* Tab Bar */}
       <div className="flex gap-1 rounded-xl bg-white/5 p-1 mb-8">
         <button
+          type="button"
+          aria-pressed={activeTab === 'event'}
           onClick={() => setActiveTab('event')}
           className={`flex-1 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
             activeTab === 'event'
-              ? 'bg-marine-500 text-white'
-              : 'text-white/50 hover:text-white/70'
+              ? 'bg-[#1A5FE0] text-white'
+              : 'text-white/70 hover:text-white'
           }`}
         >
           Rent for an event
         </button>
         <button
+          type="button"
+          aria-pressed={activeTab === 'custom'}
           onClick={() => setActiveTab('custom')}
           className={`flex-1 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
             activeTab === 'custom'
-              ? 'bg-marine-500 text-white'
-              : 'text-white/50 hover:text-white/70'
+              ? 'bg-[#1A5FE0] text-white'
+              : 'text-white/70 hover:text-white'
           }`}
         >
           Custom dates
@@ -182,16 +173,22 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
           >
             Contact NAVO
           </Link>
-          <p className="mt-4 text-xs text-white/30">619-288-9746 · info@navomarine.com</p>
+          <p className="mt-4 text-xs text-white/70">619-288-9746 · info@navomarine.com</p>
         </div>
       )}
 
       {/* Event Tab */}
       {activeTab === 'event' && (
-        <div className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6">
+          {cancelled && (
+            <p role="status" className="rounded-lg border border-white/20 bg-white/5 p-4 text-sm text-white">
+              Payment cancelled. You have not been charged, and your details are still here.
+            </p>
+          )}
           <label className="block">
-            <span className="text-sm text-white/60 mb-2 block">Select event</span>
+            <span className="text-sm text-white/70 mb-2 block">Select event</span>
             <select
+              required
               value={selectedEventId}
               onChange={(e) => setSelectedEventId(e.target.value)}
               className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white"
@@ -210,10 +207,10 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
               {/* Per-day price */}
               <div>
                 <p className="text-lg font-semibold text-white">
-                  ${(pricePerDay / 100).toFixed(0)}<span className="text-sm font-normal text-white/60">/day</span>
+                  ${(pricePerDay / 100).toFixed(0)}<span className="text-sm font-normal text-white/70">/day</span>
                 </p>
                 {eventProduct && (
-                  <p className="text-xs text-white/40 mt-1">
+                  <p className="text-xs text-white/70 mt-1">
                     Late fee: ${(eventProduct.late_fee_cents / 100).toFixed(2)} if reserved within {eventProduct.reserve_cutoff_days} days of event
                   </p>
                 )}
@@ -221,15 +218,14 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
 
               {/* Extra days stepper */}
               <label className="block">
-                <span className="text-sm text-white/60 mb-2 block">Additional days needed beyond the event</span>
+                <span className="text-sm text-white/70 mb-2 block">Additional days needed beyond the event</span>
                 <input
                   type="number"
                   min={0}
                   max={14}
                   value={extraDays}
                   onChange={(e) => handleExtraDaysChange(Number(e.target.value))}
-                  aria-label="additional days"
-                  className="w-24 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white"
+                      className="w-24 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-white"
                 />
               </label>
 
@@ -240,64 +236,60 @@ export function ReserveBookingUI({ events, windows, defaultProductId }: Props) {
               </p>
             </div>
           )}
-        </div>
-      )}
 
-      {/* Sail number and submit — only shown on event tab */}
-      {activeTab === 'event' && (
-        <>
-          <label className="block mt-6">
-            <span className="text-sm text-white/60 mb-2 block">Confirmation email</span>
-            <input
-              type="email"
-              value={emailValue}
-              onChange={(e) => setConfirmationEmail(e.target.value)}
-              placeholder="email@example.com"
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/30"
-            />
-            <p className="mt-1 text-xs text-white/30">We send your booking confirmation here</p>
-          </label>
-
-          <label className="block mt-6">
-            <span className="text-sm text-white/60 mb-2 block">Sail number</span>
+          <label className="block">
+            <span className="text-sm text-white/70 mb-2 block">Sail number</span>
             <input
               type="text"
+              required
+              pattern=".*\S.*"
+              title="Enter your sail number"
               value={sailNumber}
               onChange={(e) => setSailNumber(e.target.value)}
               placeholder="Sail number (e.g., USA-12345)"
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/30"
+              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/60"
             />
           </label>
 
-          {error && (
-            <p className="mt-4 text-sm text-red-400">{error}</p>
+          {/* EXPERIMENT ONLY (option B) */}
+          {needsCode && (
+            <label className="block">
+              <span className="text-sm text-white/70 mb-2 block">Email</span>
+              <input type="email" required value={email} disabled={codeSent} onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email" className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white" />
+            </label>
+          )}
+          {needsCode && codeSent && (
+            <label className="block">
+              <span className="text-sm text-white/70 mb-2 block">6-digit code from your email</span>
+              <input type="text" required inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)}
+                className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white" />
+            </label>
           )}
 
-          {selectedEventId && !eventProduct && (
-            <p className="mt-4 text-sm text-red-400">No units are available to reserve for this event.</p>
-          )}
+          {/* Always in the page, so screen readers announce text that appears in it. */}
+          <p role="alert" className="text-sm text-red-300 empty:hidden">
+            {error ?? (unavailable ? 'No units are available to reserve for this event.' : null)}
+          </p>
 
-          <div className="mt-8">
-            {status === 'unauthenticated' && (
-              <p className="mb-2 text-center text-xs text-white/40">
-                You&apos;ll sign in with Google to complete.
+          <div>
+            {status !== 'loading' && !needsCode && (
+              <p id="pay-note" className="mb-3 text-center text-sm text-white/70">
+                {status === 'authenticated' && session?.user
+                  ? `We will send your confirmation to ${session.user.email}.`
+                  : 'No account needed. You enter your email on the secure Stripe page.'}
               </p>
             )}
-            {status === 'authenticated' && session?.user && (
-              <p className="mb-2 text-center text-xs text-white/40">
-                ✓ Signed in as {session.user.email}
-              </p>
-            )}
-            {/* during status === 'loading' the slot renders nothing — prevents flash */}
             <button
-              onClick={handleSubmit}
-              disabled={!canSubmit || loading}
+              type="submit"
+              aria-describedby="pay-note"
+              disabled={unavailable || loading || status === 'loading'}
               className="glass-btn glass-btn-primary w-full px-6 py-4 text-sm font-medium tracking-wide disabled:opacity-40"
             >
-              {loading ? 'Processing...' : 'Reserve & Pay'}
+              {loading ? 'Opening secure payment...' : needsCode && !codeSent ? 'Email me a code' : 'Reserve & Pay'}
             </button>
           </div>
-        </>
+        </form>
       )}
     </div>
   )

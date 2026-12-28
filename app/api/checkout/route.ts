@@ -1,6 +1,14 @@
 // app/api/checkout/route.ts
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
+import {
+  GUEST_COOKIE,
+  GUEST_COOKIE_MAX_AGE_SECONDS,
+  guestUserId,
+  networkHash,
+  parseGuestId,
+} from '@/lib/checkout/guest'
+import { GUEST_MODE, readVerifiedEmail } from '@/lib/checkout/verified-email'
 import { handleRentalEvent } from '@/lib/checkout/handlers/rental-event'
 import { handleRentalCustom } from '@/lib/checkout/handlers/rental-custom'
 import { handleRegattaPackage } from '@/lib/checkout/handlers/regatta-package'
@@ -24,11 +32,6 @@ type CheckoutBody = {
 const VALID_TYPES = ['rental_event', 'rental_custom', 'purchase', 'regatta_package'] as const
 
 export async function POST(req: NextRequest) {
-  // 1. Auth — required for all reservation types
-  const session = await auth()
-  if (!session?.user) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
   let body: Partial<CheckoutBody>
   try {
     body = (await req.json()) as Partial<CheckoutBody>
@@ -36,10 +39,23 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 })
   }
 
-  // Always use authenticated session email — never accept client-provided overrides
-  const authedSession = {
-    user: { id: session.user.id ?? null, email: session.user.email ?? null },
-  } as { user: { id?: string | null; email?: string | null } }
+  // 1. Auth. Only event rentals on /reserve are open to guests.
+  const session = await auth()
+  const verifiedEmail = session?.user ? null : readVerifiedEmail(req)
+  const guestId = session?.user ? null : (parseGuestId(req.cookies.get(GUEST_COOKIE)?.value) ?? crypto.randomUUID())
+
+  if (!session?.user && body.reservation_type !== 'rental_event') {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+  if (!session?.user && GUEST_MODE === 'verified' && !verifiedEmail) {
+    return NextResponse.json({ error: 'Verify your email first' }, { status: 401 })
+  }
+
+  // Never accept an email from the request body: signed-in customers use their
+  // session address, and guests type theirs on Stripe's page.
+  const authedSession = session?.user
+    ? { user: { id: session.user.id ?? null, email: session.user.email ?? null } }
+    : { user: { id: guestUserId(networkHash(req.headers), guestId!), email: verifiedEmail } }
 
   // 2. Common validation
   if (!body.reservation_type || !VALID_TYPES.includes(body.reservation_type as typeof VALID_TYPES[number])) {
@@ -72,7 +88,17 @@ export async function POST(req: NextRequest) {
       authedSession,
       baseUrl,
     )
-    return NextResponse.json(result.body, { status: result.status })
+    const res = NextResponse.json(result.body, { status: result.status })
+    if (guestId && result.status === 200) {
+      res.cookies.set(GUEST_COOKIE, guestId, {
+        httpOnly: true,
+        sameSite: 'lax', // must survive the redirect back from Stripe
+        secure: process.env.NODE_ENV === 'production',
+        path: '/',
+        maxAge: GUEST_COOKIE_MAX_AGE_SECONDS,
+      })
+    }
+    return res
   }
 
   if (body.reservation_type === 'rental_custom') {

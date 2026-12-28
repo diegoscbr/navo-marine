@@ -81,11 +81,19 @@ export async function fulfillCheckoutSession(
   const reservationId = (reservation as { id: string }).id
   console.log(`[webhook] fulfill=lookup-ok reservationId=${reservationId}`)
 
+  // A guest's row has an empty email until now, so use || here. ?? would keep the ''.
+  const customerEmail =
+    (reservation as { customer_email: string }).customer_email ||
+    session.customer_details?.email ||
+    session.customer_email ||
+    ''
+
   // 2. Update reservation to reserved_paid
   const { error: updateErr } = await supabaseAdmin
     .from('reservations')
     .update({
       status: 'reserved_paid',
+      customer_email: customerEmail,
       stripe_payment_intent_id: paymentIntentId,
       updated_at: new Date().toISOString(),
     })
@@ -104,10 +112,7 @@ export async function fulfillCheckoutSession(
     .insert({
       order_number: orderNumber,
       user_id: (reservation as { user_id: string }).user_id,
-      customer_email:
-        (reservation as { customer_email: string }).customer_email ??
-        session.customer_email ??
-        '',
+      customer_email: customerEmail,
       reservation_id: reservationId,
       shipping_address: shippingAddress,
       status: 'paid',
@@ -149,10 +154,7 @@ export async function fulfillCheckoutSession(
     : { data: null }
 
   const confirmedEmail = bookingConfirmed({
-    to:
-      (reservation as { customer_email: string }).customer_email ??
-      session.customer_email ??
-      '',
+    to: customerEmail,
     reservationId,
     orderId,
     productName: (productRow as { name: string } | null)?.name ?? 'NAVO Rental',

@@ -193,4 +193,4 @@ These are design choices that immediately signal "AI-generated template":
 | 2026-12-27 | Proposed: primary button fill `#1862EA` (was `#1E6EFF`) | White text on the old blue is 4.4:1, below the 4.5:1 minimum. The new fill is above it. Logos and accents keep `#1E6EFF` |
 | 2026-12-27 | Hero light shows behind the header on the landing page, and a white NAVO logo sits above the headline | NAVO asked for both. The header logo appears after scrolling, when the header turns solid navy |
 | 2026-12-28 | Darkened, navy-tinted race photo behind the hero animation, from 1024px up | NAVO asked for it. The boat sits left of the text. Logo lightning was tried and removed |
-| 2026-12-28 | From 1024px up, hero animation softened: color 40%, characters 60% | NAVO wanted the photo to show through. Smaller screens have no photo, so they keep the full preset |
+| 2026-12-28 | Hero digits in two tones of blue, `#1E6EFF` to `#A5D8FF`, with no color wash | NAVO wanted the digits and the photo to be the focus. Replaces the Atmosphere colors |

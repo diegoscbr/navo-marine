@@ -39,7 +39,7 @@ export function Navbar() {
       {overHero && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 lg:opacity-60 bg-gradient-to-b from-[#0A1E78]/80 via-[#0A1E78]/70 via-45% to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 lg:opacity-60 bg-gradient-to-b from-navy-900/80 via-navy-900/70 via-45% to-transparent"
         />
       )}
       <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-1">

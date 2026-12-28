@@ -5,19 +5,21 @@ import { useEffect, useState } from 'react'
 
 const GradientASCII = dynamic(() => import('./GradientASCII'), { ssr: false })
 
+// Brand blue at the lower edge to light blue at the top
+const DIGIT_COLORS = ['#1E6EFF', '#7AADFF', '#A5D8FF']
+
 /**
- * React Bits "Atmosphere" preset, which is the component's defaults.
- * Loads after the page has painted and gone idle. Runs until the visitor pauses it.
- * Phones draw at normal resolution to save battery.
+ * Moving digits in two tones of blue. Loads after the page has painted and gone idle.
+ * Runs until the visitor pauses it. Phones draw at normal resolution to save battery.
  */
 export function HeroAscii() {
   const [ready, setReady] = useState(false)
-  const [width, setWidth] = useState(0)
+  const [phone, setPhone] = useState(false)
   const [paused, setPaused] = useState(false)
 
   useEffect(() => {
     const start = () => {
-      setWidth(window.innerWidth)
+      setPhone(window.innerWidth < 768)
       setReady(true)
     }
     if ('requestIdleCallback' in window) {
@@ -37,10 +39,13 @@ export function HeroAscii() {
         <GradientASCII
           paused={paused}
           maxFps={30}
-          dpr={width < 768 ? 1 : undefined}
-          // Softer where the race photo sits behind it. See Hero.tsx.
-          gradientOpacity={width >= 1024 ? 0.4 : undefined}
-          glyphOpacity={width >= 1024 ? 0.6 : undefined}
+          dpr={phone ? 1 : undefined}
+          // Digits only, no color wash behind them, so the race photo stays clear
+          colors={DIGIT_COLORS}
+          gradientOpacity={0}
+          glyphOpacity={1}
+          glow={0.35}
+          grain={0}
         />
       </div>
       <button

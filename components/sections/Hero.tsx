@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button'
 
 /**
  * Fills the space its flex column parent leaves. See app/page.tsx.
- * The light sits at the top, so the text stays in the dark lower part.
+ * The digits are brightest at the top, so the text stays in the calm lower part.
  */
 export function Hero() {
   return (
@@ -25,10 +25,10 @@ export function Hero() {
 
       <div className="pointer-events-none relative z-10 mx-auto w-full max-w-3xl px-6 pb-12 pt-28 md:pb-14 md:pt-32 text-center">
         <div className="relative mx-auto mb-7 w-fit md:mb-8">
-          {/* Deep blue behind the logo, so white stays visible on the brightest light */}
+          {/* Navy behind the logo, so white stays clear of the digits */}
           <div
             aria-hidden="true"
-            className="absolute -inset-x-32 -inset-y-20 lg:opacity-45 bg-[radial-gradient(closest-side,rgba(10,30,120,0.92),rgba(10,30,120,0.72)_50%,transparent)]"
+            className="absolute -inset-x-32 -inset-y-20 lg:opacity-45 bg-[radial-gradient(closest-side,rgba(11,31,42,0.92),rgba(11,31,42,0.72)_50%,transparent)]"
           />
           <Image
             src="/logos/navo-white.png"

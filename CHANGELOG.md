@@ -6,7 +6,7 @@ All notable changes to navo-marine are documented here.
 
 ### Added
 - `/regattas`: how a regatta runs with RaceSense, sourced results, packages, common questions and a request email with the details listed.
-- Animated ASCII hero (React Bits GradientASCII, Atmosphere preset) with a pause button, in place of the 39 MB video.
+- Animated ASCII hero (React Bits GradientASCII, two tones of blue) with a pause button, in place of the 39 MB video.
 - Darkened race photo behind the hero animation on screens from 1024px up.
 - Beads (`bd`) issue tracking. Setup steps are in `AGENTS.md`.
 - "Used by" band on the landing page and `/about` with Coconut Grove Sailing Club.

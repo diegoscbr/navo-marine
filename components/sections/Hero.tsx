@@ -18,7 +18,7 @@ export function Hero() {
           sizes="100vw"
           className="object-cover object-[left_35%]"
         />
-        <div className="absolute inset-0 bg-navy-900/50" />
+        <div className="absolute inset-0 bg-navy-900/35" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_34%_55%_at_50%_78%,rgba(11,31,42,0.9),rgba(11,31,42,0.75)_60%,transparent)]" />
       </div>
       <HeroAscii />
@@ -28,7 +28,7 @@ export function Hero() {
           {/* Deep blue behind the logo, so white stays visible on the brightest light */}
           <div
             aria-hidden="true"
-            className="absolute -inset-x-32 -inset-y-20 bg-[radial-gradient(closest-side,rgba(10,30,120,0.92),rgba(10,30,120,0.72)_50%,transparent)]"
+            className="absolute -inset-x-32 -inset-y-20 lg:opacity-45 bg-[radial-gradient(closest-side,rgba(10,30,120,0.92),rgba(10,30,120,0.72)_50%,transparent)]"
           />
           <Image
             src="/logos/navo-white.png"

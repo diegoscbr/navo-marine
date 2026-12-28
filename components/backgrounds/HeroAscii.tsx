@@ -12,12 +12,12 @@ const GradientASCII = dynamic(() => import('./GradientASCII'), { ssr: false })
  */
 export function HeroAscii() {
   const [ready, setReady] = useState(false)
-  const [phone, setPhone] = useState(false)
+  const [width, setWidth] = useState(0)
   const [paused, setPaused] = useState(false)
 
   useEffect(() => {
     const start = () => {
-      setPhone(window.innerWidth < 768)
+      setWidth(window.innerWidth)
       setReady(true)
     }
     if ('requestIdleCallback' in window) {
@@ -34,7 +34,14 @@ export function HeroAscii() {
     <>
       {/* Raised on phones, so the light ends above the headline */}
       <div className="absolute inset-x-0 -top-4 bottom-28 md:inset-0 [&_canvas]:!opacity-100 mix-blend-screen">
-        <GradientASCII paused={paused} maxFps={30} dpr={phone ? 1 : undefined} />
+        <GradientASCII
+          paused={paused}
+          maxFps={30}
+          dpr={width < 768 ? 1 : undefined}
+          // Softer where the race photo sits behind it. See Hero.tsx.
+          gradientOpacity={width >= 1024 ? 0.4 : undefined}
+          glyphOpacity={width >= 1024 ? 0.6 : undefined}
+        />
       </div>
       <button
         type="button"

@@ -55,7 +55,7 @@ export default async function CheckoutSuccessPage({
               (result.email ? (
                 <>
                   We will email your confirmation to{' '}
-                  <span className="break-all text-white">{result.email}</span>. Wrong address? Contact us
+                  <span className="break-words text-white">{result.email}</span>. Wrong address? Contact us
                   and we will fix it.
                 </>
               ) : (

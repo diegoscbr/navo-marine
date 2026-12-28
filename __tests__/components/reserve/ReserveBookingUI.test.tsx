@@ -43,36 +43,36 @@ describe('ReserveBookingUI', () => {
   })
 
   it('renders the event selector combobox', () => {
-    render(<ReserveBookingUI events={mockEvents} windows={[]} defaultProductId="prod-1" />)
+    render(<ReserveBookingUI events={mockEvents} defaultProductId="prod-1" />)
     expect(screen.getByRole('combobox')).toBeInTheDocument()
   })
 
   it('renders sail number input', () => {
-    render(<ReserveBookingUI events={mockEvents} windows={[]} defaultProductId="prod-1" />)
+    render(<ReserveBookingUI events={mockEvents} defaultProductId="prod-1" />)
     expect(screen.getByPlaceholderText(/sail/i)).toBeInTheDocument()
   })
 
   it('renders the reserve button', () => {
-    render(<ReserveBookingUI events={mockEvents} windows={[]} defaultProductId="prod-1" />)
+    render(<ReserveBookingUI events={mockEvents} defaultProductId="prod-1" />)
     expect(screen.getByRole('button', { name: /reserve/i })).toBeInTheDocument()
   })
 
   it('shows per-day pricing instead of flat fee', () => {
-    render(<ReserveBookingUI events={mockEvents} windows={[]} defaultProductId="prod-1" />)
+    render(<ReserveBookingUI events={mockEvents} defaultProductId="prod-1" />)
     // Select an event to trigger pricing display
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'evt-1' } })
     expect(screen.getByText(/\$35\/day/i)).toBeInTheDocument()
   })
 
   it('shows extra days stepper defaulting to 0', () => {
-    render(<ReserveBookingUI events={mockEvents} windows={[]} defaultProductId="prod-1" />)
+    render(<ReserveBookingUI events={mockEvents} defaultProductId="prod-1" />)
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'evt-1' } })
     const stepper = screen.getByLabelText(/additional days/i)
     expect(stepper).toHaveValue(0)
   })
 
   it('updates total dynamically when extra days change', () => {
-    render(<ReserveBookingUI events={mockEvents} windows={[]} defaultProductId="prod-1" />)
+    render(<ReserveBookingUI events={mockEvents} defaultProductId="prod-1" />)
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'evt-1' } })
     const stepper = screen.getByLabelText(/additional days/i)
     fireEvent.change(stepper, { target: { value: '2' } })
@@ -83,7 +83,7 @@ describe('ReserveBookingUI', () => {
   it('sends extra_days in checkout payload', async () => {
     const fetchMock = jest.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve({ url: 'https://stripe.com' }) })
     global.fetch = fetchMock
-    render(<ReserveBookingUI events={mockEvents} windows={[]} defaultProductId="prod-1" />)
+    render(<ReserveBookingUI events={mockEvents} defaultProductId="prod-1" />)
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'evt-1' } })
     fireEvent.change(screen.getByLabelText(/additional days/i), { target: { value: '2' } })
     fireEvent.change(screen.getByPlaceholderText(/sail/i), { target: { value: 'USA-1' } })
@@ -98,7 +98,7 @@ describe('ReserveBookingUI', () => {
     const fetchMock = jest.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve({ url: 'https://stripe.com' }) })
     global.fetch = fetchMock
 
-    render(<ReserveBookingUI events={mockEvents} windows={[]} defaultProductId="stale-product-id" />)
+    render(<ReserveBookingUI events={mockEvents} defaultProductId="stale-product-id" />)
 
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'evt-1' } })
     fireEvent.change(screen.getByPlaceholderText(/sail/i), { target: { value: 'USA-1' } })

@@ -9,6 +9,10 @@
 import { NextRequest } from 'next/server'
 
 jest.mock('@/lib/auth', () => ({ auth: jest.fn() }))
+jest.mock('@/lib/checkout/unpaid-booking', () => ({
+  resumeOrReleaseUnpaid: jest.fn().mockResolvedValue(null),
+  releaseJustCreated: jest.fn().mockResolvedValue(undefined),
+}))
 jest.mock('@/lib/db/client', () => ({
   supabaseAdmin: { from: jest.fn(), rpc: jest.fn() },
 }))
@@ -95,7 +99,7 @@ describe('rental_event capacity is fleet-derived', () => {
       capacity: 100, // stale column — must be ignored
       rental_price_per_day_cents: 2500,
     })
-    getFleetAvailability.mockResolvedValueOnce({
+    getFleetAvailability.mockResolvedValue({
       available: false,
       capacity: 62,
       reserved: 62,
@@ -123,7 +127,7 @@ describe('rental_event capacity is fleet-derived', () => {
       capacity: 0, // stale column — must be ignored in the permissive direction too
       rental_price_per_day_cents: 2500,
     })
-    getFleetAvailability.mockResolvedValueOnce({
+    getFleetAvailability.mockResolvedValue({
       available: true,
       capacity: 62,
       reserved: 30,
@@ -164,7 +168,7 @@ describe('rental_custom capacity is fleet-derived', () => {
   it('blocks checkout when the fleet is exhausted for the window', async () => {
     auth.mockResolvedValueOnce(userSession)
     getDateWindowProduct.mockResolvedValueOnce({ product_id: PRODUCT, capacity: 100 })
-    getFleetAvailability.mockResolvedValueOnce({
+    getFleetAvailability.mockResolvedValue({
       available: false,
       capacity: 62,
       reserved: 62,

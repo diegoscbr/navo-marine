@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import type { Session } from 'next-auth'
 
 const sessionState: { value: { data: Session | null; status: 'authenticated' | 'unauthenticated' | 'loading' } } = {
@@ -47,46 +47,67 @@ beforeEach(() => {
   sessionState.value = { data: null, status: 'unauthenticated' }
 })
 
-describe('ReserveBookingUI Pay-click auth branch', () => {
-  it('signed-out: Pay click sets window.location.href to /login with encoded selection', async () => {
-    sessionState.value = { data: null, status: 'unauthenticated' }
-    const { ReserveBookingUI } = await import('@/app/reserve/ReserveBookingUI')
-
-    // Render with a single seeded event whose allocation references product p1.
-    // canSubmit requires sail_number + selected event + a matching event product,
-    // so the event MUST carry rental_event_products or the Pay button stays disabled.
-    const events = [
+const events = [
+  {
+    id: 'e1',
+    name: 'Spring Regatta',
+    location: 'Miami',
+    event_url: null,
+    start_date: '2026-04-10',
+    end_date: '2026-04-12',
+    rental_event_products: [
       {
-        id: 'e1',
-        name: 'Spring Regatta',
-        location: 'Miami',
-        event_url: null,
-        start_date: '2026-04-10',
-        end_date: '2026-04-12',
-        rental_event_products: [
-          {
-            product_id: 'p1',
-            rental_price_cents: 10500,
-            rental_price_per_day_cents: 3500,
-            late_fee_cents: 1500,
-            reserve_cutoff_days: 14,
-            capacity: 10,
-            inventory_status: 'available',
-          },
-        ],
+        product_id: 'p1',
+        rental_price_cents: 10500,
+        rental_price_per_day_cents: 3500,
+        late_fee_cents: 1500,
+        reserve_cutoff_days: 14,
+        capacity: 10,
+        inventory_status: 'available',
       },
-    ] as never
-    const windows = [] as never
-    render(<ReserveBookingUI events={events} windows={windows} defaultProductId="p1" />)
+    ],
+  },
+] as never
 
-    // Select the event FIRST so the sail-number input mounts (it lives inside the
-    // event-tab block, but the input is always rendered when activeTab === 'event').
-    const eventSelector = screen.getByLabelText(/select event/i)
-    fireEvent.change(eventSelector, { target: { value: 'e1' } })
+describe('ReserveBookingUI Pay-click auth branch', () => {
+  function respond(status: number, body: object) {
+    global.fetch = jest.fn().mockResolvedValue({ ok: status < 400, status, json: async () => body })
+  }
+
+  async function submitForm() {
+    const { ReserveBookingUI } = await import('@/app/reserve/ReserveBookingUI')
+    render(<ReserveBookingUI events={events} defaultProductId="p1" />)
+    fireEvent.change(screen.getByLabelText(/select event/i), { target: { value: 'e1' } })
     fireEvent.change(screen.getByLabelText(/sail number/i), { target: { value: 'US-1' } })
-
     fireEvent.click(screen.getByRole('button', { name: /reserve.*pay/i }))
+  }
 
+  it('signed-out: goes straight to payment without an account', async () => {
+    respond(200, { url: 'https://checkout.stripe.com/pay' })
+    await submitForm()
+    await waitFor(() => expect(window.location.href).toBe('https://checkout.stripe.com/pay'))
+    expect(screen.queryByText(/sign in/i)).not.toBeInTheDocument()
+  })
+
+  it('announces a server error and lets the customer try again', async () => {
+    respond(409, { error: 'Sold out. No units remain.' })
+    await submitForm()
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Sold out'))
+    expect(screen.getByRole('button', { name: /reserve.*pay/i })).toBeEnabled()
+  })
+
+  it('is usable again when the browser Back button restores the page', async () => {
+    respond(200, { url: 'https://checkout.stripe.com/pay' })
+    await submitForm()
+    expect(await screen.findByRole('button', { name: /opening secure payment/i })).toBeDisabled()
+    fireEvent(window, new Event('pageshow'))
+    expect(screen.getByRole('button', { name: /reserve.*pay/i })).toBeEnabled()
+  })
+
+  it('$0 event: the server asks for sign-in, and the selection is kept', async () => {
+    respond(401, { error: 'Please sign in to reserve this event.' })
+    await submitForm()
+    await waitFor(() => expect(window.location.href).not.toBe(''))
     expect(window.location.href).toMatch(/^\/login\?callbackUrl=/)
     const callbackUrl = decodeURIComponent(window.location.href.split('callbackUrl=')[1])
     expect(callbackUrl).toMatch(/^\/reserve\?/)

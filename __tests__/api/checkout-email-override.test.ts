@@ -7,6 +7,10 @@
 import { NextRequest } from 'next/server'
 
 jest.mock('@/lib/auth', () => ({ auth: jest.fn() }))
+jest.mock('@/lib/checkout/unpaid-booking', () => ({
+  resumeOrReleaseUnpaid: jest.fn().mockResolvedValue(null),
+  releaseJustCreated: jest.fn().mockResolvedValue(undefined),
+}))
 jest.mock('@/lib/db/client', () => ({
   supabaseAdmin: { from: jest.fn() },
 }))
@@ -79,7 +83,7 @@ function setupSuccessfulRentalEventMocks() {
     reserve_cutoff_days: 14,
     capacity: 10,
   })
-  getFleetAvailability.mockResolvedValueOnce({
+  getFleetAvailability.mockResolvedValue({
     available: true,
     reserved: 3,
     capacity: 10,

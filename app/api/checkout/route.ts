@@ -8,7 +8,6 @@ import {
   networkHash,
   parseGuestId,
 } from '@/lib/checkout/guest'
-import { GUEST_MODE, readVerifiedEmail } from '@/lib/checkout/verified-email'
 import { handleRentalEvent } from '@/lib/checkout/handlers/rental-event'
 import { handleRentalCustom } from '@/lib/checkout/handlers/rental-custom'
 import { handleRegattaPackage } from '@/lib/checkout/handlers/regatta-package'
@@ -41,21 +40,19 @@ export async function POST(req: NextRequest) {
 
   // 1. Auth. Only event rentals on /reserve are open to guests.
   const session = await auth()
-  const verifiedEmail = session?.user ? null : readVerifiedEmail(req)
-  const guestId = session?.user ? null : (parseGuestId(req.cookies.get(GUEST_COOKIE)?.value) ?? crypto.randomUUID())
+  const guestId = session?.user
+    ? null
+    : (parseGuestId(req.cookies.get(GUEST_COOKIE)?.value) ?? crypto.randomUUID())
 
   if (!session?.user && body.reservation_type !== 'rental_event') {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
-  if (!session?.user && GUEST_MODE === 'verified' && !verifiedEmail) {
-    return NextResponse.json({ error: 'Verify your email first' }, { status: 401 })
   }
 
   // Never accept an email from the request body: signed-in customers use their
   // session address, and guests type theirs on Stripe's page.
   const authedSession = session?.user
     ? { user: { id: session.user.id ?? null, email: session.user.email ?? null } }
-    : { user: { id: guestUserId(networkHash(req.headers), guestId!), email: verifiedEmail } }
+    : { user: { id: guestUserId(networkHash(req.headers), guestId!), email: null } }
 
   // 2. Common validation
   if (!body.reservation_type || !VALID_TYPES.includes(body.reservation_type as typeof VALID_TYPES[number])) {

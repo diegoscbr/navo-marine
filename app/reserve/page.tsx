@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
-import { listActiveRentalEvents, listActiveDateWindows } from '@/lib/db/events'
+import { listActiveRentalEvents } from '@/lib/db/events'
 import { ReserveBookingUI } from './ReserveBookingUI'
 
 export const metadata: Metadata = {
@@ -10,17 +10,14 @@ export const metadata: Metadata = {
   description: 'Rent a Vakaros Atlas 2 for an upcoming event or custom dates.',
 }
 
-// Events/windows are admin-managed — render per request, never prerender
+// Events are admin-managed — render per request, never prerender
 export const dynamic = 'force-dynamic'
 
 // The default product ID for Atlas 2 — seeded in Phase 1
 const ATLAS2_PRODUCT_ID = process.env.ATLAS2_PRODUCT_ID ?? '6f303d86-5763-4ece-aaad-b78d17852f8a'
 
 export default async function ReservePage() {
-  const [events, windows] = await Promise.all([
-    listActiveRentalEvents(),
-    listActiveDateWindows(),
-  ])
+  const events = await listActiveRentalEvents()
 
   return (
     <>
@@ -38,7 +35,6 @@ export default async function ReservePage() {
         <Suspense fallback={null}>
           <ReserveBookingUI
             events={events}
-            windows={windows}
             defaultProductId={ATLAS2_PRODUCT_ID}
           />
         </Suspense>

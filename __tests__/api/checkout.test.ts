@@ -4,6 +4,10 @@
 import { NextRequest } from 'next/server'
 
 jest.mock('@/lib/auth', () => ({ auth: jest.fn() }))
+jest.mock('@/lib/checkout/unpaid-booking', () => ({
+  resumeOrReleaseUnpaid: jest.fn().mockResolvedValue(null),
+  releaseJustCreated: jest.fn().mockResolvedValue(undefined),
+}))
 jest.mock('@/lib/db/client', () => ({
   supabaseAdmin: { from: jest.fn() },
 }))
@@ -77,7 +81,7 @@ describe('POST /api/checkout', () => {
   it('returns 401 when not authenticated', async () => {
     auth.mockResolvedValueOnce(null)
     const { POST } = await import('@/app/api/checkout/route')
-    const res = await POST(makeRequest({ reservation_type: 'rental_event' }))
+    const res = await POST(makeRequest({ reservation_type: 'regatta_package' }))
     expect(res.status).toBe(401)
   })
 
@@ -132,7 +136,7 @@ describe('POST /api/checkout', () => {
       reserve_cutoff_days: 14,
       capacity: 10,
     })
-    getFleetAvailability.mockResolvedValueOnce({
+    getFleetAvailability.mockResolvedValue({
       available: false,
       reserved: 10,
       capacity: 10,
@@ -157,7 +161,7 @@ describe('POST /api/checkout', () => {
       reserve_cutoff_days: 14,
       capacity: 10,
     })
-    getFleetAvailability.mockResolvedValueOnce({
+    getFleetAvailability.mockResolvedValue({
       available: true,
       reserved: 3,
       capacity: 10,
@@ -185,7 +189,7 @@ describe('POST /api/checkout', () => {
       reserve_cutoff_days: 14,
       capacity: 10,
     })
-    getFleetAvailability.mockResolvedValueOnce({
+    getFleetAvailability.mockResolvedValue({
       available: true,
       reserved: 3,
       capacity: 10,
@@ -224,7 +228,7 @@ describe('POST /api/checkout', () => {
       capacity: 5,
       inventory_status: 'in_stock',
     })
-    getFleetAvailability.mockResolvedValueOnce({
+    getFleetAvailability.mockResolvedValue({
       available: true,
       reserved: 1,
       capacity: 5,

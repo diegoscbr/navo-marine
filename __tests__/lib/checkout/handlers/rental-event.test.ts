@@ -17,6 +17,10 @@ jest.mock('@/lib/db/fleet', () => ({
 jest.mock('@/lib/stripe/client', () => ({
   stripe: { checkout: { sessions: { create: jest.fn() } } },
 }))
+jest.mock('@/lib/checkout/unpaid-booking', () => ({
+  resumeOrReleaseUnpaid: jest.fn().mockResolvedValue(null),
+  releaseJustCreated: jest.fn().mockResolvedValue(undefined),
+}))
 jest.mock('@/lib/db/client', () => ({
   supabaseAdmin: { from: jest.fn() },
 }))

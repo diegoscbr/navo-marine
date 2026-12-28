@@ -5,6 +5,7 @@ All notable changes to navo-marine are documented here.
 ## [Unreleased]
 
 ### Added
+- **Reserve without an account**: event rentals on `/reserve` no longer need Google sign-in. Stripe collects the email. See `docs/decisions/2026-12-28-reserve-guest-checkout.md`.
 - Beads (`bd`) issue tracking. Setup steps are in `AGENTS.md`.
 - "Used by" band on the landing page and `/about` with Coconut Grove Sailing Club.
 - **Event evidence on the landing page**: a band under the hero, styled like the partner strip, lists three partner events with logos. Each item links to its sources.
@@ -13,6 +14,9 @@ All notable changes to navo-marine are documented here.
 - `scripts/verify-evidence.mjs` recounts published numbers from the raw result files.
 
 ### Fixed
+- The last unit could be sold twice when two people reserved at the same moment.
+- Cancelling payment on `/reserve` no longer empties the form or blocks the customer with their own unpaid booking.
+- The payment result page now checks with Stripe before saying a booking is paid.
 - Removed SailViewer from the partner strip.
 - Atlas 2 accuracy now matches the Vakaros figure, 25 centimeters with RaceSense.
 - Rewrote site and booking email copy in plain language, with one name for each service.

@@ -157,7 +157,7 @@ Base unit: **8px**
 - Respect `prefers-reduced-motion` — all animations must have a reduced-motion fallback.
 - Never use `transition: all`.
 
-- One exception: the hero uses two animated canvases, the background (`HeroAscii`) and the lightning around the logo (`HeroLogo`). Both share one pause button. They load after the page is idle, stop off screen, stay still under reduced motion, and disappear if WebGL2 is missing.
+- One exception: the hero uses an animated canvas (`HeroAscii`). It loads after the page is idle, has a pause button, stops off screen, stays still under reduced motion, and leaves plain navy if WebGL2 is missing.
 - Animations inside content start only when the visitor presses a button.
 
 ---
@@ -192,4 +192,4 @@ These are design choices that immediately signal "AI-generated template":
 | 2026-12-27 | Proposed: button text 16px (was 14px) | Matches the 16px minimum for body text |
 | 2026-12-27 | Proposed: primary button fill `#1862EA` (was `#1E6EFF`) | White text on the old blue is 4.4:1, below the 4.5:1 minimum. The new fill is above it. Logos and accents keep `#1E6EFF` |
 | 2026-12-27 | Hero light shows behind the header on the landing page, and a white NAVO logo sits above the headline | NAVO asked for both. The header logo appears after scrolling, when the header turns solid navy |
-| 2026-12-28 | Lightning around the hero logo, in brand cyan `#00D4FF` with lighter `#66E8FF` bolts | NAVO asked for the effect. The solid white logo stays on top so it is always readable |
+| 2026-12-28 | Darkened, navy-tinted race photo behind the hero animation, from 1024px up | NAVO asked for it. The boat sits left of the text. Logo lightning was tried and removed |

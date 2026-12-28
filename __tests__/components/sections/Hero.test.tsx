@@ -24,4 +24,10 @@ describe('Hero', () => {
     const headline = screen.getByRole('heading', { level: 1 })
     expect(logo.compareDocumentPosition(headline)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
+
+  it('hides the photo from screen readers, because it only decorates', () => {
+    const { container } = render(<Hero />)
+    const photo = container.querySelector('img[src*="optimist"]')
+    expect(photo?.closest('[aria-hidden="true"]')).not.toBeNull()
+  })
 })

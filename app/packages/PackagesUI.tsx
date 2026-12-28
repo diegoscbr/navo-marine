@@ -31,7 +31,7 @@ export function PackagesUI({ products }: Props) {
 
   if (products.length === 0) {
     return (
-      <div className="text-center text-white/50 py-20">
+      <div className="text-center text-white/70 py-20">
         No packages available at this time.
       </div>
     )
@@ -46,10 +46,10 @@ export function PackagesUI({ products }: Props) {
             <div
               className={`h-8 w-8 rounded-full flex items-center justify-center text-sm font-semibold transition-colors ${
                 step === s
-                  ? 'bg-marine-500 text-white'
+                  ? 'bg-marine-600 text-white'
                   : step > s
                   ? 'bg-marine-500/40 text-white/70'
-                  : 'bg-white/10 text-white/30'
+                  : 'bg-white/10 text-white/70'
               }`}
             >
               {s}

@@ -26,9 +26,9 @@ const raleway = localFont({
 })
 
 export const metadata: Metadata = {
-  title: 'NAVO Marine Technologies | Vakaros Atlas 2 and race management',
+  title: 'NAVO Marine Technologies | Race technology for regattas',
   description:
-    'Official Vakaros partner. Atlas 2 sales and rentals, race management and race data analysis.',
+    'NAVO Marine supplies and supports Vakaros RaceSense for clubs and classes, and rents and sells the Atlas 2.',
   keywords: ['sailing', 'race management', 'marine analytics', 'Vakaros Atlas 2', 'performance sailing'],
   icons: {
     icon: '/logos/navo_icon_transparent.png',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'NAVO Marine Technologies',
-    description: 'Technology that moves sailing forward.',
+    description: 'Race technology for your regatta.',
     type: 'website',
     url: 'https://navomarine.com',
   },

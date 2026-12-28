@@ -5,12 +5,20 @@ All notable changes to navo-marine are documented here.
 ## [Unreleased]
 
 ### Added
+- `/regattas`: how a regatta runs with RaceSense, sourced results, packages, common questions and a request email with the details listed.
+- Animated ASCII hero (React Bits GradientASCII, two tones of blue) with a pause button, in place of the 39 MB video.
+- Darkened race photo behind the hero animation on screens from 1024px up.
 - Beads (`bd`) issue tracking. Setup steps are in `AGENTS.md`.
 - "Used by" band on the landing page and `/about` with Coconut Grove Sailing Club.
 - **Event evidence on the landing page**: a band under the hero, styled like the partner strip, lists three partner events with logos. Each item links to its sources.
 - **About page** at `/about`, linked from the navbar: event cards with NAVO's exact role, sourced numbers and links to the organizer documents.
 - **Evidence rules in code** (`lib/evidence/events.ts`): unconfirmed events and unsourced numbers cannot reach the site, roles stated only by NAVO are labelled, and an upcoming event drops off after its last day.
 - `scripts/verify-evidence.mjs` recounts published numbers from the raw result files.
+
+### Changed
+- The menu is organized by visitor: Run a regatta, Rent Atlas 2, Buy Atlas 2, About, Contact.
+- `/capabilities` redirects to `/regattas`. `/products` redirects to `/products/atlas-2`.
+- Removed unused landing sections and the two background videos.
 
 ### Fixed
 - Removed SailViewer from the partner strip.

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -8,9 +8,9 @@ import { useSession, signOut } from 'next-auth/react'
 import { AccountMenu } from './AccountMenu'
 
 const navLinks = [
-  { label: 'Products', href: '/products' },
-  { label: 'Capabilities', href: '/capabilities' },
-  { label: 'Packages', href: '/packages' },
+  { label: 'Run a regatta', href: '/regattas' },
+  { label: 'Rent Atlas 2', href: '/reserve' },
+  { label: 'Buy Atlas 2', href: '/products/atlas-2' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -24,24 +24,36 @@ export function Navbar() {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
     onScroll()
-    window.addEventListener('scroll', onScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // At the top of the landing page the hero shows its own logo and its light fills the header.
+  const overHero = pathname === '/' && !scrolled && !mobileOpen
+
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-all duration-300 ${
-        scrolled ? 'bg-navy-900/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
-      }`}
+      className={`fixed top-0 z-50 w-full ${scrolled || mobileOpen ? 'bg-navy-900' : ''}`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link href="/" className="flex items-center" aria-label="NAVO Marine Technologies home">
+      {/* Lets the hero light through while the links stay readable */}
+      {overHero && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 lg:opacity-60 bg-gradient-to-b from-navy-900/80 via-navy-900/70 via-45% to-transparent"
+        />
+      )}
+      <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-1">
+        <Link
+          href="/"
+          className={`flex items-center ${overHero ? 'invisible' : ''}`}
+          aria-label="NAVO Marine Technologies home"
+        >
           <Image
             src="/logos/transparent_background_logo.png"
             alt=""
             aria-hidden={true}
-            width={120}
-            height={32}
+            width={88}
+            height={88}
             priority
           />
         </Link>
@@ -51,22 +63,13 @@ export function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="inline-flex items-center py-3 px-1 text-sm text-white/70 transition-colors hover:text-white"
+                className="inline-flex items-center py-3 px-1 text-sm text-white underline-offset-4 hover:underline"
                 aria-current={pathname === link.href ? 'page' : undefined}
               >
                 {link.label}
               </Link>
             </li>
           ))}
-          <li>
-            <Link
-              href="/reserve"
-              className="inline-flex items-center py-3 px-1 text-sm text-white/70 transition-colors hover:text-white"
-              aria-current={pathname === '/reserve' ? 'page' : undefined}
-            >
-              Reserve
-            </Link>
-          </li>
         </ul>
 
         {/* Desktop auth */}
@@ -74,7 +77,7 @@ export function Navbar() {
           {!session?.user ? (
             <Link
               href="/login"
-              className="text-xs text-white/50 transition-colors hover:text-white/80"
+              className="inline-flex min-h-11 items-center text-sm text-white underline-offset-4 hover:underline"
             >
               Sign in
             </Link>
@@ -102,7 +105,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
-          className="md:hidden rounded p-2 text-white/70 transition-colors hover:text-white"
+          className="md:hidden inline-flex h-11 w-11 flex-col items-center justify-center rounded text-white"
         >
           <span className={`block h-0.5 w-5 bg-current transition-all duration-300 ${mobileOpen ? 'translate-y-1.5 rotate-45' : ''}`} />
           <span className={`block h-0.5 w-5 bg-current transition-all duration-300 ${mobileOpen ? 'opacity-0' : 'mt-1'}`} />
@@ -119,30 +122,20 @@ export function Navbar() {
                 <Link
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block py-3 px-2 text-sm text-white/70 transition-colors hover:text-white"
+                  className="block py-3 px-2 text-base text-white/85 transition-colors hover:text-white"
                   aria-current={pathname === link.href ? 'page' : undefined}
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/reserve"
-                onClick={() => setMobileOpen(false)}
-                className="block py-3 px-2 text-sm text-white/70 transition-colors hover:text-white"
-                aria-current={pathname === '/reserve' ? 'page' : undefined}
-              >
-                Reserve
-              </Link>
-            </li>
           </ul>
           <div className="mt-4 border-t border-white/10 pt-4">
             {!session?.user ? (
               <Link
                 href="/login"
                 onClick={() => setMobileOpen(false)}
-                className="block py-3 px-2 text-sm text-white/70 transition-colors hover:text-white"
+                className="block py-3 px-2 text-base text-white/85 transition-colors hover:text-white"
               >
                 Sign in
               </Link>
@@ -152,7 +145,7 @@ export function Navbar() {
                   <Link
                     href="/admin"
                     onClick={() => setMobileOpen(false)}
-                    className="block py-3 px-2 text-sm text-white/70 transition-colors hover:text-white"
+                    className="block py-3 px-2 text-base text-white/85 transition-colors hover:text-white"
                   >
                     Admin Dashboard
                   </Link>
@@ -164,7 +157,7 @@ export function Navbar() {
                     signOut({ callbackUrl: '/' })
                     setMobileOpen(false)
                   }}
-                  className="block w-full text-left py-3 px-2 text-sm text-white/70 transition-colors hover:text-white"
+                  className="block w-full text-left py-3 px-2 text-base text-white/85 transition-colors hover:text-white"
                 >
                   Sign out
                 </button>

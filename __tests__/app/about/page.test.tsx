@@ -57,6 +57,9 @@ describe('About page', () => {
 
   it('gives organizers one call to action', () => {
     render(<AboutPage />)
-    expect(screen.getByRole('link', { name: 'Contact NAVO' })).toHaveAttribute('href', '/contact')
+    expect(screen.getByRole('link', { name: 'Request help' })).toHaveAttribute(
+      'href',
+      '/regattas#request',
+    )
   })
 })

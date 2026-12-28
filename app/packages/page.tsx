@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { Suspense } from 'react'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
@@ -26,6 +27,15 @@ export default async function PackagesPage() {
           </h1>
           <p className="mt-4 text-lg text-white/70">
             Book race committee equipment and race management by the day.
+          </p>
+          <p className="mt-2 text-base text-white/85">
+            Not sure which one fits?{' '}
+            <Link
+              href="/regattas#request"
+              className="inline-flex min-h-11 items-center text-marine-300 underline underline-offset-4 hover:text-white"
+            >
+              Send us your regatta details
+            </Link>
           </p>
         </div>
         <Suspense fallback={null}>

@@ -1,9 +1,18 @@
 @import "tailwindcss";
 
+/* Only the ten characters the hero background draws. Geist Mono, SIL Open Font License 1.1. */
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist-mono-ascii-300.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
 @theme {
   --color-navy-900: #0B1F2A;
   --color-navy-800: #0F2C3F;
   --color-navy-700: #1A3A50;
+  --color-marine-600: #1862EA;
   --color-marine-500: #1E6EFF;
   --color-marine-400: #4D8FFF;
   --color-marine-300: #7AADFF;
@@ -56,17 +65,17 @@
 
   /* Primary variant — solid marine blue fill */
   .glass-btn-primary {
-    background: #1E6EFF;
+    background: var(--color-marine-600);
     border: 1px solid transparent;
     color: #ffffff;
   }
 
   .glass-btn-primary:hover:not(:disabled) {
-    background: rgba(30, 110, 255, 0.85);
+    background: #1455CC;
   }
 
   .glass-btn-primary:active {
-    background: rgba(30, 110, 255, 0.75);
+    background: #1149B0;
   }
 
   /* Ghost variant — subtle white bg, border, muted text */
@@ -90,5 +99,28 @@
 @media (prefers-reduced-motion: reduce) {
   canvas[aria-hidden='true'] {
     opacity: 0.5;
+  }
+}
+
+/* ─── Start line illustration ────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .start-line-play .start-line-boat {
+    animation: start-line-sail 2.5s ease-out both;
+  }
+
+  .start-line-play .start-line-flag {
+    animation: start-line-flag 0.3s ease-out 2.5s both;
+  }
+}
+
+@keyframes start-line-sail {
+  from {
+    transform: translateY(56px);
+  }
+}
+
+@keyframes start-line-flag {
+  from {
+    opacity: 0;
   }
 }

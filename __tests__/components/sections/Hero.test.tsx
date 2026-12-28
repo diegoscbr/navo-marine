@@ -1,42 +1,33 @@
 import { render, screen } from '@testing-library/react'
 import { Hero } from '@/components/sections/Hero'
 
-beforeAll(() => {
-  jest.spyOn(window.HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve())
-  jest.spyOn(window.HTMLMediaElement.prototype, 'pause').mockImplementation(() => undefined)
-})
-afterAll(() => { jest.restoreAllMocks() })
-
 describe('Hero', () => {
-  it('renders primary headline', () => {
+  it('says what NAVO does and sends organizers to /regattas', () => {
     render(<Hero />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Technology that moves sailing forward.'
+      'Race technology for your regatta',
+    )
+    expect(screen.getByRole('link', { name: 'Plan your regatta' })).toHaveAttribute(
+      'href',
+      '/regattas',
     )
   })
 
-  it('renders Explore Our Capabilities CTA linking to /capabilities', () => {
+  it('keeps renting one click away', () => {
     render(<Hero />)
-    const link = screen.getByRole('link', { name: /explore our capabilities/i })
-    expect(link).toHaveAttribute('href', '/capabilities')
+    expect(screen.getByRole('link', { name: 'Rent an Atlas 2' })).toHaveAttribute('href', '/reserve')
   })
 
-  it('does NOT render Partner With NAVO button', () => {
+  it('shows the NAVO logo above the headline', () => {
     render(<Hero />)
-    expect(screen.queryByRole('link', { name: /partner with navo/i })).not.toBeInTheDocument()
+    const logo = screen.getByRole('img', { name: 'NAVO Marine Technologies' })
+    const headline = screen.getByRole('heading', { level: 1 })
+    expect(logo.compareDocumentPosition(headline)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 
-  it('renders a background video element that is muted and hidden', () => {
+  it('hides the photo from screen readers, because it only decorates', () => {
     const { container } = render(<Hero />)
-    const video = container.querySelector('video')
-    expect(video).toBeInTheDocument()
-    expect(video?.muted).toBe(true)
-    expect(video).toHaveAttribute('aria-hidden', 'true')
-  })
-
-  it('video source points to hero-bg.mp4', () => {
-    const { container } = render(<Hero />)
-    const source = container.querySelector('video source')
-    expect(source).toHaveAttribute('src', '/video/hero-bg.mp4')
+    const photo = container.querySelector('img[src*="optimist"]')
+    expect(photo?.closest('[aria-hidden="true"]')).not.toBeNull()
   })
 })

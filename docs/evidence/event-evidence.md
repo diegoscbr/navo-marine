@@ -30,7 +30,7 @@ Notes:
 - Row 1: the results list 88 entries. Two of them did not finish any race, so do not write "88 boats raced".
 - Row 1: the notice site refuses automated requests. Open the link in a browser.
 - Row 3: the class calls this a trial and will decide afterwards. Do not call it an adoption.
-- Row 5: 216 is the number Vakaros reported. It has not been checked against results.
+- Row 5: 216 entries, 107 Optimists on one start line, five races and no general recalls are what Vakaros reported. None has been checked against results.
 - Row 5: the [club regatta page](https://www.cgsc.org/halloween-howler-2026/) says RaceSense covered every fleet except Opti Green Fleet. Do not write "every boat".
 - No row supports "ran the races" or "operated RaceSense" yet.
 
@@ -38,14 +38,30 @@ Notes:
 
 Coconut Grove Sailing Club, "Runs its racing on Vakaros." NAVO stated this on December 27, 2026. The [Vakaros report](https://www.vakaros.com/blogs/news/youth-sailing-is-changing-miami-just-proved-it) says the club "is already bringing RaceSense to more of their regattas". No public document says every race uses it, so do not write "all racing".
 
+## Product and service claims
+
+| Claim on the site | Source |
+|---|---|
+| RaceSense shows who started early. The committee sees it on a tablet and each unit tells its sailor | [Vakaros RaceSense page](https://www.vakaros.com/pages/racesense): OCS detection, Race Control app |
+| One boat can be recalled instead of the whole fleet | Follows from the row above. Vakaros says organizers can stop waiting for "countless general recalls" |
+| Accurate to within 25 centimeters at the start | [Vakaros questions](https://www.vakaros.com/pages/racesense-resources): "less than 25 cm" |
+| A unit at each end of the line, and a tablet with Race Control | [Vakaros questions](https://www.vakaros.com/pages/racesense-resources) |
+| Works only with Atlas 2 or Atlas Edge. Designed for more than 100 boats | [Vakaros questions](https://www.vakaros.com/pages/racesense-resources) |
+| Live map, replay, and finish scoring | [Vakaros RaceSense page](https://www.vakaros.com/pages/racesense) |
+| Classes can turn off distance to the line and speed. Standard at youth events | [Vakaros report](https://www.vakaros.com/blogs/news/youth-sailing-is-changing-miami-just-proved-it) |
+| Atlas 2 shows a countdown, heading and distance to the line | [Vakaros Atlas 2 page](https://www.vakaros.com/products/atlas2) |
+| NAVO supplies rental units and adds regattas to its booking page | Rows 1 to 3, and the booking page itself |
+| NAVO supports RaceSense, sends a race director, replies within one business day | Stated by NAVO. No outside source |
+
 ## Trace any claim in five minutes
 
 1. Open `/about` and pick a claim.
 2. Click its source link. Role claims use the role source, numbers use the results link.
 3. In the source, search for "navomarine" to check a role (row 5 has no role source). For numbers, count the last finishing position and the race columns.
 4. Match it to the row above.
-5. To recount every number, save the Snipe results PDF as `snipe-worlds-2026-results.pdf` and the Vakaros report as `halloween-howler-2026-article.html` in one folder, then run `node scripts/verify-evidence.mjs <folder>`. It exits with an error if the site and the files disagree.
-6. If a link is dead or a claim has no row, take the event off the site by setting its status to `unconfirmed`.
+5. Product claims use the table above.
+6. To recount every number, save the Snipe results PDF as `snipe-worlds-2026-results.pdf` and the Vakaros report as `halloween-howler-2026-article.html` in one folder, then run `node scripts/verify-evidence.mjs <folder>`. It exits with an error if the site and the files disagree.
+7. If a link is dead or a claim has no row, take the event off the site by setting its status to `unconfirmed`.
 
 ## Add or change an event
 

@@ -94,12 +94,12 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
       transition={{ duration: 0.5, delay: 0.2 }}
       className="rounded-xl border border-white/10 bg-navy-800/70 p-6 shadow-[0_20px_45px_rgba(0,0,0,0.3)] backdrop-blur-xl"
     >
-      <p className="text-xs uppercase tracking-[0.22em] text-white/40">Buy Atlas 2</p>
+      <p className="text-xs uppercase tracking-[0.22em] text-white/70">Buy Atlas 2</p>
       <p className="mt-2 text-4xl font-semibold text-white">{formatUSD(product.pricing.amountCents)}</p>
-      {product.pricing.taxIncluded && <p className="mt-1 text-sm text-white/50">Tax included.</p>}
+      {product.pricing.taxIncluded && <p className="mt-1 text-sm text-white/70">Tax included.</p>}
 
       <div className="mt-6 rounded-lg border border-white/10 bg-navy-700/40 p-4">
-        <p className="text-xs uppercase tracking-[0.18em] text-white/40">Quantity</p>
+        <p className="text-xs uppercase tracking-[0.18em] text-white/70">Quantity</p>
         <div className="mt-3 flex items-center gap-3">
           <button
             type="button"
@@ -131,7 +131,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
           />
           <span>
             <span className="block text-sm font-medium text-white">{warranty.name}</span>
-            <span className="block text-sm text-white/50">{formatUSD(warranty.priceCents)}</span>
+            <span className="block text-sm text-white/70">{formatUSD(warranty.priceCents)}</span>
           </span>
         </label>
       )}
@@ -152,7 +152,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
       </div>
 
       <div className="mt-6">
-        <label className="block text-xs text-white/40 mb-1" htmlFor="purchase-email">
+        <label className="block text-xs text-white/70 mb-1" htmlFor="purchase-email">
           Confirmation email
         </label>
         <input
@@ -161,16 +161,16 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
           value={confirmationEmail}
           onChange={(e) => setConfirmationEmail(e.target.value)}
           placeholder={sessionData?.user?.email ?? 'your@email.com'}
-          className="w-full rounded-lg border border-white/10 bg-navy-700/50 px-3 py-2 text-sm text-white placeholder-white/30 focus:border-marine-500/60 focus:outline-none"
+          className="w-full rounded-lg border border-white/10 bg-navy-700/50 px-3 py-2 text-sm text-white placeholder-white/70 focus:border-marine-500/60 focus:outline-none"
         />
       </div>
       {status === 'unauthenticated' && (
-        <p className="mt-3 text-center text-xs text-white/40">
+        <p className="mt-3 text-center text-xs text-white/70">
           You&apos;ll sign in with Google to complete.
         </p>
       )}
       {status === 'authenticated' && sessionData?.user && (
-        <p className="mt-3 text-center text-xs text-white/40">
+        <p className="mt-3 text-center text-xs text-white/70">
           ✓ Signed in as {sessionData.user.email}
         </p>
       )}
@@ -192,11 +192,11 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         Contact NAVO
       </Link>
 
-      <p className="mt-4 text-xs text-white/40">
+      <p className="mt-4 text-xs text-white/70">
         The box does not include a Qi charger. You can use any Qi-compatible charging pad, or add one
         at checkout when purchasing is live.
       </p>
-      <p className="mt-2 text-xs text-white/40">
+      <p className="mt-2 text-xs text-white/70">
         Need a rental instead?{' '}
         <Link className="inline-flex min-h-11 items-center text-marine-400 underline-offset-4 hover:underline" href="/reserve">
           Reserve a unit

@@ -1,45 +1,29 @@
 import { render, screen } from '@testing-library/react'
 import Page from '@/app/page'
 
-beforeAll(() => {
-  jest.spyOn(window.HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve())
-  jest.spyOn(window.HTMLMediaElement.prototype, 'pause').mockImplementation(() => undefined)
-})
-afterAll(() => { jest.restoreAllMocks() })
+const FOLLOWS = Node.DOCUMENT_POSITION_FOLLOWING
 
 describe('Home page', () => {
-  it('renders Hero headline', () => {
+  it('orders the page: message, events, how it works, proof, sailors, partners', () => {
     render(<Page />)
-    expect(screen.getByRole('heading', { name: /technology that moves/i })).toBeInTheDocument()
+    const parts = [
+      screen.getByRole('heading', { level: 1, name: /race technology/i }),
+      screen.getByRole('link', { name: /snipe world championship 2026/i }),
+      screen.getByRole('heading', { name: 'How a regatta runs with NAVO' }),
+      screen.getByRole('heading', { name: 'What happened at the Halloween Howler' }),
+      screen.getByRole('heading', { name: 'Racing with an Atlas 2' }),
+      screen.getByText('Official brand partner'),
+      screen.getByRole('heading', { name: 'Used by' }),
+    ]
+    for (let i = 1; i < parts.length; i++) {
+      expect(parts[i - 1].compareDocumentPosition(parts[i]) & FOLLOWS).toBeTruthy()
+    }
   })
 
-  it('shows the event band between the hero and the partner strip', () => {
+  it('links to renting and buying directly', () => {
     render(<Page />)
-    const headline = screen.getByRole('heading', { name: /technology that moves/i })
-    const evidence = screen.getByRole('link', { name: /snipe world championship 2026/i })
-    const partners = screen.getByText('Official brand partner')
-    const after = Node.DOCUMENT_POSITION_FOLLOWING
-    expect(headline.compareDocumentPosition(evidence) & after).toBeTruthy()
-    expect(evidence.compareDocumentPosition(partners) & after).toBeTruthy()
-  })
-
-  it('renders VakarosSection heading', () => {
-    render(<Page />)
-    expect(screen.getByRole('heading', { name: /official vakaros/i })).toBeInTheDocument()
-  })
-
-  it('does NOT render CoreCapabilities section', () => {
-    render(<Page />)
-    expect(screen.queryByRole('heading', { name: /what navo does/i })).not.toBeInTheDocument()
-  })
-
-  it('does NOT render RaceManagement section', () => {
-    render(<Page />)
-    expect(screen.queryByRole('heading', { name: /elite race execution/i })).not.toBeInTheDocument()
-  })
-
-  it('does NOT render contact section', () => {
-    render(<Page />)
-    expect(screen.queryByRole('heading', { name: /get in touch/i })).not.toBeInTheDocument()
+    const main = screen.getByRole('main')
+    expect(main.querySelector('a[href="/reserve"]')).not.toBeNull()
+    expect(main.querySelector('a[href="/products/atlas-2"]')).not.toBeNull()
   })
 })

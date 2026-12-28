@@ -157,6 +157,9 @@ Base unit: **8px**
 - Respect `prefers-reduced-motion` — all animations must have a reduced-motion fallback.
 - Never use `transition: all`.
 
+- One exception: the hero uses an animated canvas (`HeroAscii`). It loads after the page is idle, has a pause button, stops off screen, stays still under reduced motion, and leaves plain navy if WebGL2 is missing.
+- Animations inside content start only when the visitor presses a button.
+
 ---
 
 ## Anti-Patterns (Do Not Ship)
@@ -184,3 +187,10 @@ These are design choices that immediately signal "AI-generated template":
 | 2026-03-16 | H3 set at 28px (was 18px in practice) | Close the gap between H2 (48px) and H4-level labels (18px) |
 | 2026-03-16 | All pages must include standard `<Navbar>` | Reserve page was missing nav — breaks spatial continuity |
 | 2026-03-16 | Nav links minimum `padding: 12px 16px` | Touch targets were 16px; 44px minimum required for mobile |
+| 2026-12-27 | Hero uses the React Bits "Atmosphere" preset with its own colors | NAVO chose it. Text sits in the dark curve. Lowest contrast measured at four widths: 6.4 menu links, 8.7 headline, 12.1 body |
+| 2026-12-27 | Geist Mono allowed inside the hero canvas only | It is part of the preset. The site ships just the ten characters it draws (2 KB). All other text stays Sansation or Raleway |
+| 2026-12-27 | Proposed: button text 16px (was 14px) | Matches the 16px minimum for body text |
+| 2026-12-27 | Proposed: primary button fill `#1862EA` (was `#1E6EFF`) | White text on the old blue is 4.4:1, below the 4.5:1 minimum. The new fill is above it. Logos and accents keep `#1E6EFF` |
+| 2026-12-27 | Hero light shows behind the header on the landing page, and a white NAVO logo sits above the headline | NAVO asked for both. The header logo appears after scrolling, when the header turns solid navy |
+| 2026-12-28 | Darkened, navy-tinted race photo behind the hero animation, from 1024px up | NAVO asked for it. The boat sits left of the text. Logo lightning was tried and removed |
+| 2026-12-28 | Hero digits in two tones of blue, `#1E6EFF` to `#A5D8FF`, with no color wash | NAVO wanted the digits and the photo to be the focus. Replaces the Atmosphere colors |

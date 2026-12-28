@@ -8,10 +8,10 @@ export function Footer() {
           <p className="font-heading text-lg font-semibold tracking-widest text-white">
             NAVO Marine Technologies
           </p>
-          <p className="text-sm text-white/40">
+          <p className="text-sm text-white/70">
             Technology that moves sailing forward.
           </p>
-          <p className="text-xs text-white/30">
+          <p className="text-xs text-white/70">
             © {year} NAVO Marine Technologies. All rights reserved.
           </p>
         </div>

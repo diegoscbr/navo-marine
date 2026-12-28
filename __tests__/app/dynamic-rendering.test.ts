@@ -20,7 +20,6 @@ jest.mock('@/lib/db/packages', () => ({
 
 const PAGES: Array<[string, () => Promise<{ dynamic?: string }>]> = [
   ['/reserve', () => import('@/app/reserve/page')],
-  ['/products', () => import('@/app/products/page')],
   ['/products/[slug]', () => import('@/app/products/[slug]/page')],
   ['/packages', () => import('@/app/packages/page')],
 ]

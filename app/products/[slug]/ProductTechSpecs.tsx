@@ -44,7 +44,7 @@ export function ProductTechSpecs({ specGroups }: ProductTechSpecsProps) {
                     key={`${specGroup.group}-${row.label}`}
                     className="grid gap-2 border-b border-white/5 px-5 py-3 text-sm last:border-b-0 sm:grid-cols-[200px_1fr] sm:items-start"
                   >
-                    <p className="text-white/40">{row.label}</p>
+                    <p className="text-white/70">{row.label}</p>
                     <p className="text-white/70">{row.value}</p>
                   </div>
                 ))}

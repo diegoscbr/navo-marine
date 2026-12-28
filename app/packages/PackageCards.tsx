@@ -1,4 +1,5 @@
 import type { PackageProduct } from '@/lib/db/packages'
+import { PACKAGE_CONTENT } from '@/lib/content/packages'
 import Image from 'next/image'
 
 type Props = {
@@ -6,29 +7,11 @@ type Props = {
   onSelect: (product: PackageProduct) => void
 }
 
-const PACKAGE_META: Record<string, { image: string; description: string; equipment: string[] }> = {
-  'race-committee-package': {
-    image: '/rc-standard.jpg',
-    description: 'A committee tablet with race software installed.',
-    equipment: ['1× committee tablet'],
-  },
-  'rc-wl-course-package': {
-    image: '/windward-leeward-new.jpg',
-    description: 'Atlas 2 units and a committee tablet for windward-leeward racing.',
-    equipment: ['5× Atlas 2 units', '1× committee tablet'],
-  },
-  'racesense-management-services': {
-    image: '/race-management-official.jpg',
-    description: 'NAVO sends a race director and provides the data platform during your event.',
-    equipment: ['Dedicated race director on site', 'Data platform during the event'],
-  },
-}
-
 export function PackageCards({ products, onSelect }: Props) {
   return (
     <div className="grid gap-6 md:grid-cols-3">
       {products.map((product) => {
-        const meta = PACKAGE_META[product.slug] ?? { image: '', description: '', equipment: [] }
+        const meta = PACKAGE_CONTENT[product.slug] ?? { image: '', description: '', equipment: [] }
         const isHold = product.payment_mode === 'hold'
 
         return (
@@ -45,7 +28,7 @@ export function PackageCards({ products, onSelect }: Props) {
             )}
 
             <div className="flex flex-col flex-1 p-6">
-              <h3 className="font-heading text-lg font-semibold text-white mb-1">{product.name}</h3>
+              <h2 className="font-heading text-lg font-semibold text-white mb-1">{product.name}</h2>
 
               {product.min_advance_booking_days && (
                 <span className="inline-flex items-center rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-400 border border-amber-500/30 mb-2">
@@ -53,15 +36,15 @@ export function PackageCards({ products, onSelect }: Props) {
                 </span>
               )}
 
-              <p className="text-2xl font-bold text-marine-500 mb-3">
-                {`$${(product.price_per_day_cents / 100).toFixed(0)}`}<span className="text-sm font-normal text-white/50">/day</span>
+              <p className="text-2xl font-bold text-marine-300 mb-3">
+                {`$${(product.price_per_day_cents / 100).toFixed(0)}`}<span className="text-sm font-normal text-white/75">/day</span>
               </p>
-              <p className="text-sm text-white/60 mb-4">{meta.description}</p>
+              <p className="text-sm text-white/75 mb-4">{meta.description}</p>
 
               <ul className="space-y-1 mb-4">
                 {meta.equipment.map((item) => (
-                  <li key={item} className="text-xs text-white/50 flex items-start gap-2">
-                    <span className="text-marine-500 flex-shrink-0 mt-px">✓</span>
+                  <li key={item} className="text-xs text-white/75 flex items-start gap-2">
+                    <span className="text-marine-300 flex-shrink-0 mt-px">✓</span>
                     {item}
                   </li>
                 ))}
@@ -73,7 +56,7 @@ export function PackageCards({ products, onSelect }: Props) {
                 </div>
               )}
 
-              <div className="mt-auto pt-4 text-sm font-medium text-marine-500 group-hover:text-cyan-glow transition-colors">
+              <div className="mt-auto pt-4 text-sm font-medium text-marine-300 group-hover:text-cyan-glow transition-colors">
                 Select →
               </div>
             </div>

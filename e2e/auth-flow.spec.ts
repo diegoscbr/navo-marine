@@ -35,9 +35,8 @@ test.describe('Authentication behavior', () => {
   test.describe('public pages are accessible without authentication', () => {
     const publicRoutes = [
       { path: '/', name: 'homepage' },
-      { path: '/products', name: 'products listing' },
       { path: '/products/atlas-2', name: 'product detail' },
-      { path: '/capabilities', name: 'capabilities' },
+      { path: '/regattas', name: 'run a regatta' },
       { path: '/contact', name: 'contact' },
     ]
 

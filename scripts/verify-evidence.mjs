@@ -22,12 +22,17 @@ const RESULT_FILES = [
   },
 ]
 
-// Numbers quoted from an article: the saved page must contain this exact text.
+// Numbers quoted from an article: the saved page must contain each quote.
 const QUOTED_FACTS = [
   {
     eventId: 'halloween-howler-2026',
     file: 'halloween-howler-2026-article.html',
-    quote: '216 entries',
+    quotes: {
+      entries: '216 entries',
+      'Optimists on one start line': '107 Optis on one start line',
+      races: 'Five races',
+      'general recalls': 'no general recalls',
+    },
   },
 ]
 
@@ -68,12 +73,17 @@ function main(folder) {
     }
   }
 
-  for (const { eventId, file, quote } of QUOTED_FACTS) {
+  for (const { eventId, file, quotes } of QUOTED_FACTS) {
     const event = EVIDENCE_EVENTS.find((candidate) => candidate.id === eventId)
-    const inArticle = readFileSync(join(folder, file), 'utf8').includes(quote)
-    const onSite = event.facts.every((fact) => `${fact.value} ${fact.unit}` === quote)
-    if (!inArticle || !onSite) failed = true
-    console.log(`\n${event.name}\n  ${inArticle && onSite ? 'ok   ' : 'WRONG'} article and site both say ${quote}`)
+    const article = readFileSync(join(folder, file), 'utf8')
+    console.log(`\n${event.name}`)
+    for (const fact of event.facts) {
+      const quote = quotes[fact.unit]
+      const number = { Five: 5, no: 0 }[quote?.split(' ')[0]] ?? parseInt(quote, 10)
+      const ok = quote !== undefined && article.includes(quote) && number === fact.value
+      if (!ok) failed = true
+      console.log(`  ${ok ? 'ok   ' : 'WRONG'} site says ${fact.value} ${fact.unit}, article says "${quote}"`)
+    }
   }
 
   const checked = new Set([...RESULT_FILES, ...QUOTED_FACTS].map((entry) => entry.eventId))

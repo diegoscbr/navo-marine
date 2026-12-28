@@ -191,4 +191,4 @@ These are design choices that immediately signal "AI-generated template":
 | 2026-12-27 | Geist Mono allowed inside the hero canvas only | It is part of the preset. The site ships just the ten characters it draws (2 KB). All other text stays Sansation or Raleway |
 | 2026-12-27 | Proposed: button text 16px (was 14px) | Matches the 16px minimum for body text |
 | 2026-12-27 | Proposed: primary button fill `#1862EA` (was `#1E6EFF`) | White text on the old blue is 4.4:1, below the 4.5:1 minimum. The new fill is above it. Logos and accents keep `#1E6EFF` |
-| 2026-12-27 | Hero light shows behind the header on the landing page, with a white logo | NAVO asked for it. The header turns solid navy with the color logo after scrolling |
+| 2026-12-27 | Hero light shows behind the header on the landing page, and a white NAVO logo sits above the headline | NAVO asked for both. The header logo appears after scrolling, when the header turns solid navy |

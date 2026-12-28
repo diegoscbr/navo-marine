@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { HeroAscii } from '@/components/backgrounds/HeroAscii'
 import { Button } from '@/components/ui/Button'
 
@@ -10,15 +11,31 @@ export function Hero() {
     <section className="relative flex flex-1 items-end overflow-hidden bg-navy-900">
       <HeroAscii />
 
-      <div className="pointer-events-none relative z-10 mx-auto w-full max-w-3xl px-6 pb-12 pt-60 md:pb-14 md:pt-76 text-center">
-        <h1 className="font-heading text-[2.5rem] font-semibold leading-tight text-white [text-wrap:balance] md:text-6xl">
+      <div className="pointer-events-none relative z-10 mx-auto w-full max-w-3xl px-6 pb-12 pt-28 md:pb-14 md:pt-32 text-center">
+        <div className="relative mx-auto mb-7 w-fit md:mb-8">
+          {/* Deep blue behind the logo, so white stays visible on the brightest light */}
+          <div
+            aria-hidden="true"
+            className="absolute -inset-x-32 -inset-y-20 bg-[radial-gradient(closest-side,rgba(10,30,120,0.92),rgba(10,30,120,0.72)_50%,transparent)]"
+          />
+          <Image
+            src="/logos/navo-white.png"
+            alt="NAVO Marine Technologies"
+            width={900}
+            height={786}
+            sizes="(min-width: 768px) 260px, 180px"
+            priority
+            className="relative h-32 w-auto md:h-44"
+          />
+        </div>
+        <h1 className="relative font-heading text-[2.5rem] font-semibold leading-tight text-white [text-wrap:balance] md:text-6xl">
           Race technology for your regatta
         </h1>
-        <p className="mt-4 text-lg text-white/85 [text-wrap:balance]">
+        <p className="relative mt-4 text-lg text-white/85 [text-wrap:balance]">
           NAVO Marine supplies and supports Vakaros RaceSense for clubs and classes. It shows who
           started early, so the race committee can recall one boat instead of the whole fleet.
         </p>
-        <div className="pointer-events-auto mt-6 flex flex-wrap justify-center gap-3 md:gap-4">
+        <div className="pointer-events-auto relative mt-6 flex flex-wrap justify-center gap-3 md:gap-4">
           <Button variant="primary" href="/regattas" className="max-md:px-4">
             Plan your regatta
           </Button>

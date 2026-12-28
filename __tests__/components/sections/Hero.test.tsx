@@ -18,8 +18,10 @@ describe('Hero', () => {
     expect(screen.getByRole('link', { name: 'Rent an Atlas 2' })).toHaveAttribute('href', '/reserve')
   })
 
-  it('loads no photo or video, so the text can paint first', () => {
-    const { container } = render(<Hero />)
-    expect(container.querySelector('img, video')).toBeNull()
+  it('shows the NAVO logo above the headline', () => {
+    render(<Hero />)
+    const logo = screen.getByRole('img', { name: 'NAVO Marine Technologies' })
+    const headline = screen.getByRole('heading', { level: 1 })
+    expect(logo.compareDocumentPosition(headline)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 })

@@ -28,7 +28,7 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // On the landing page the hero light shows behind the header until you scroll.
+  // At the top of the landing page the hero shows its own logo and its light fills the header.
   const overHero = pathname === '/' && !scrolled && !mobileOpen
 
   return (
@@ -39,18 +39,21 @@ export function Navbar() {
       {overHero && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#0A1E78]/80 via-[#0A1E78]/70 via-45% to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0A1E78]/80 via-[#0A1E78]/70 via-45% to-transparent"
         />
       )}
       <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-1">
-        <Link href="/" className="flex items-center" aria-label="NAVO Marine Technologies home">
+        <Link
+          href="/"
+          className={`flex items-center ${overHero ? 'invisible' : ''}`}
+          aria-label="NAVO Marine Technologies home"
+        >
           <Image
             src="/logos/transparent_background_logo.png"
             alt=""
             aria-hidden={true}
             width={88}
             height={88}
-            className={overHero ? 'brightness-0 invert' : ''}
             priority
           />
         </Link>
@@ -102,7 +105,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
-          className="md:hidden inline-flex h-11 w-11 flex-col items-center justify-center rounded text-white/70 transition-colors hover:text-white"
+          className="md:hidden inline-flex h-11 w-11 flex-col items-center justify-center rounded text-white"
         >
           <span className={`block h-0.5 w-5 bg-current transition-all duration-300 ${mobileOpen ? 'translate-y-1.5 rotate-45' : ''}`} />
           <span className={`block h-0.5 w-5 bg-current transition-all duration-300 ${mobileOpen ? 'opacity-0' : 'mt-1'}`} />
